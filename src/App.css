@@ -64,7 +64,7 @@
     bottom: 30px;
     right: 30px;
     z-index: 2000;
-    background: rgba(5, 5, 8, 0.95);
+    background: var(--modal-bg);
     border: 1px solid var(--accent-color);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--accent-glow);
     backdrop-filter: blur(15px);
@@ -143,10 +143,10 @@
     }
 
     &.cv-btn {
-        background: linear-gradient(135deg, var(--accent-color), #2563eb);
-        color: #ffffff !important;
-        border: 1px solid var(--accent-color);
-        box-shadow: 0 4px 15px var(--accent-glow);
+        background: var(--accent-2);
+        color: var(--bg-color) !important;
+        border: 1px solid var(--accent-2);
+        box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-2) 25%, transparent);
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -155,20 +155,20 @@
             transform: translateY(-3px);
             box-shadow: 0 8px 25px var(--accent-glow);
             filter: brightness(1.1);
-            color: #ffffff !important;
+            color: var(--bg-color) !important;
         }
     }
 }
 
 :root[data-theme='light'] .btn.cv-btn {
-    background: var(--accent-color);
+    background: var(--accent-2);
     color: #ffffff !important;
-    border: 1px solid color-mix(in srgb, var(--accent-color) 85%, black);
-    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color) 30%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-2) 85%, black);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-2) 30%, transparent);
 
     &:hover {
-        background: color-mix(in srgb, var(--accent-color) 85%, black);
+        background: color-mix(in srgb, var(--accent-2) 85%, black);
         color: #ffffff !important;
-        box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-color) 45%, transparent);
+        box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-2) 45%, transparent);
     }
 }

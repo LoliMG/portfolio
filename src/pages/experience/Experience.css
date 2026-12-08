@@ -138,7 +138,7 @@
     padding: 3px 10px;
     border-radius: 50px;
     border: 1px solid var(--accent-color);
-    box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+    box-shadow: 0 0 10px var(--accent-glow);
 }
 
 .project-desc {

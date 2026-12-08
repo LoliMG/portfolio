@@ -17,9 +17,9 @@
     /* Fondo con movimiento de color */
     background: linear-gradient(-45deg,
             var(--bg-color),
-            rgba(0, 210, 255, 0.1),
+            color-mix(in srgb, var(--accent-color) 10%, transparent),
             var(--bg-color),
-            rgba(0, 151, 167, 0.15));
+            color-mix(in srgb, var(--accent-2) 10%, transparent));
     background-size: 400% 400%;
     animation: gradientMove 15s ease infinite;
 
@@ -83,20 +83,6 @@
             margin-bottom: 2rem;
             flex-wrap: wrap;
 
-            .btn.cv-btn {
-                background: linear-gradient(135deg, var(--accent-color), #3b82f6);
-                color: #fff;
-                box-shadow: 0 4px 15px var(--accent-glow);
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-
-                &:hover {
-                    transform: translateY(-3px);
-                    box-shadow: 0 8px 25px var(--accent-glow);
-                    filter: brightness(1.1);
-                }
-            }
 
             .btn.secondary-btn {
                 background: var(--glass-bg);
@@ -228,17 +214,12 @@
 }
 
 h1 .cascade-char {
-    background: linear-gradient(90deg, #a0f0ff, var(--text-primary), #a0f0ff);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 18px var(--accent-glow), 0 0 2px color-mix(in srgb, var(--accent-color) 40%, transparent);
     animation:
         cascadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-        gradientMove 3s linear infinite,
         titleFloat 3s ease-in-out infinite alternate;
     animation-delay:
         calc(var(--char-index) * 0.02s),
-        0s,
         calc(1.5s + var(--char-index) * 0.05s);
 }
 
