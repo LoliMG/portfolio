@@ -7,6 +7,7 @@
     --text-primary: #f4f2f7;
     --text-secondary: #ada8b8;
     --glass-bg: rgba(255, 255, 255, 0.03);
+    --card-bg: #121118;
     --glass-border: rgba(255, 255, 255, 0.08);
     --glass-blur: blur(12px);
     --transition-speed: 0.4s;
@@ -27,6 +28,7 @@
     --text-secondary: #4a4458;
     /* WCAG AA > 5.5:1 contrast */
     --glass-bg: rgba(255, 255, 255, 0.92);
+    --card-bg: #ffffff;
     --glass-border: rgba(107, 79, 187, 0.16);
     --glass-blur: blur(10px);
     --transition-speed: 0.4s;

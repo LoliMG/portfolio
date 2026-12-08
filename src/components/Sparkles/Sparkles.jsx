@@ -18,11 +18,12 @@ const Sparkles = () => {
             sparkle.style.width = `${size}px`;
             sparkle.style.height = `${size}px`;
             document.body.appendChild(sparkle);
-            setTimeout(() => sparkle.remove(), 800);
+            setTimeout(() => sparkle.remove(), 1600);
         };
 
         const handleMouseMove = (e) => {
-            if (Math.random() > 0.15) {
+            // ~1 in 4 mouse moves leaves a sparkle, so the trail stays light
+            if (Math.random() < 0.25) {
                 createSparkle(e.clientX, e.clientY);
             }
         };
