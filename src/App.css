@@ -144,45 +144,60 @@
     transition: var(--transition-speed);
     cursor: pointer;
     border: none;
+}
 
-    &.primary-btn {
-        background: var(--accent-color);
-        color: var(--bg-color);
-        box-shadow: 0 4px 15px var(--accent-glow);
+/* From Uiverse.io by BHARGAVPATEL1244 - https://uiverse.io/BHARGAVPATEL1244/great-catfish-18
+   MIT License, Copyright (c) BHARGAVPATEL1244
+   Adapted: theme colours, `isolation` instead of an inner <span>, focus outline kept. */
+.btn.primary-btn,
+.btn.cv-btn {
+    --btn-fill: var(--accent-color);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    letter-spacing: 0.05rem;
+    background: var(--btn-fill);
+    border: 1px solid var(--btn-fill);
+    color: var(--btn-fill);
+    transition: color 0.4s;
 
-        &:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px var(--accent-glow);
-        }
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -10%;
+        width: 120%;
+        height: 100%;
+        z-index: -1;
+        background: var(--bg-color);
+        transform: skew(30deg);
+        transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
     }
 
-    &.cv-btn {
-        background: var(--accent-2);
-        color: var(--bg-color) !important;
-        border: 1px solid var(--accent-2);
-        box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-2) 25%, transparent);
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
+    &:hover,
+    &:focus-visible {
+        color: var(--bg-color);
+    }
 
-        &:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px var(--accent-glow);
-            filter: brightness(1.1);
-            color: var(--bg-color) !important;
-        }
+    &:hover::before,
+    &:focus-visible::before {
+        transform: translate3d(100%, 0, 0);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--btn-fill);
+        outline-offset: 3px;
     }
 }
 
-:root[data-theme='light'] .btn.cv-btn {
-    background: var(--accent-2);
-    color: #ffffff !important;
-    border: 1px solid color-mix(in srgb, var(--accent-2) 85%, black);
-    box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-2) 30%, transparent);
+.btn.cv-btn {
+    --btn-fill: var(--accent-2);
+}
 
-    &:hover {
-        background: color-mix(in srgb, var(--accent-2) 85%, black);
-        color: #ffffff !important;
-        box-shadow: 0 8px 25px color-mix(in srgb, var(--accent-2) 45%, transparent);
-    }
+:root[data-theme='light'] :is(.btn.primary-btn, .btn.cv-btn):is(:hover, :focus-visible) {
+    color: #ffffff;
 }

@@ -23,6 +23,31 @@
     background-size: 400% 400%;
     animation: gradientMove 15s ease infinite;
 
+    /* Viewfinder corners, as in the Bravo Ghost hero: 8 one-pixel strokes, no extra markup */
+    &::before {
+        --corner: color-mix(in srgb, var(--text-primary) 40%, transparent);
+        --len: 36px;
+        content: '';
+        position: absolute;
+        inset: 90px 24px 24px;
+        pointer-events: none;
+        background:
+            linear-gradient(var(--corner) 0 0) top left / var(--len) 1px,
+            linear-gradient(var(--corner) 0 0) top left / 1px var(--len),
+            linear-gradient(var(--corner) 0 0) top right / var(--len) 1px,
+            linear-gradient(var(--corner) 0 0) top right / 1px var(--len),
+            linear-gradient(var(--corner) 0 0) bottom left / var(--len) 1px,
+            linear-gradient(var(--corner) 0 0) bottom left / 1px var(--len),
+            linear-gradient(var(--corner) 0 0) bottom right / var(--len) 1px,
+            linear-gradient(var(--corner) 0 0) bottom right / 1px var(--len);
+        background-repeat: no-repeat;
+
+        @media (max-width: 480px) {
+            --len: 22px;
+            inset: 80px 12px 12px;
+        }
+    }
+
     .hero-content {
         padding-top: 80px;
         z-index: 2;
