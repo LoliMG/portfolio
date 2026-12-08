@@ -25,7 +25,7 @@ const Navbar = () => {
             }
 
             const headerOffset = 180;
-            const sectionIds = ['hero', 'projects', 'experience', 'education', 'skills'];
+            const sectionIds = ['hero', 'about-me', 'projects', 'experience', 'education', 'skills'];
             let current = 'hero';
 
             for (const id of sectionIds) {

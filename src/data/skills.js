@@ -37,10 +37,8 @@ export const getSkillsData = (t) => [
         badge: t.skill_badge_tools,
         skills: [
             { name: 'Git / GitHub', icon: 'fa-git-alt', fab: true, color: '#F05032' },
-            { name: 'Vercel', icon: 'fa-cloud', fab: false, color: '#00d2ff' },
             { name: 'Figma', icon: 'fa-figma', fab: true, color: '#F24E1E' },
             { name: 'Scrum / Ágil', icon: 'fa-tasks', fab: false, color: '#06b6d4' },
-            { name: 'Trello', icon: 'fa-clipboard-list', fab: false, color: '#0079BF' },
         ]
     },
     {
