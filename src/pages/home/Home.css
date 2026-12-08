@@ -16,10 +16,11 @@
 
     /* Fondo con movimiento de color */
     background: linear-gradient(-45deg,
-            var(--bg-color),
-            color-mix(in srgb, var(--accent-color) 10%, transparent),
-            var(--bg-color),
-            color-mix(in srgb, var(--accent-2) 10%, transparent));
+            var(--hero-bg),
+            color-mix(in srgb, var(--accent-color) 8%, var(--hero-bg)),
+            var(--hero-bg),
+            color-mix(in srgb, var(--accent-2) 6%, var(--hero-bg)));
+    border-bottom: 1px solid var(--glass-border);
     background-size: 400% 400%;
     animation: gradientMove 15s ease infinite;
 

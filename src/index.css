@@ -2,7 +2,9 @@
    --accent-color (lilac) = actions and brand: main button, links, active menu, icons.
    --accent-2 (mint)      = status and results: available, live demo, highlights, CV. */
 :root[data-theme='dark'] {
-    --bg-color: #0a090d;
+    /* The hero is much darker than the rest so the first screen stands apart */
+    --hero-bg: #030204;
+    --bg-color: #15131c;
     --accent-color: #b794ff;
     --accent-2: #6ff0bf;
     --accent-glow: rgba(183, 148, 255, 0.22);
@@ -10,7 +12,7 @@
     --text-primary: #f4f2f7;
     --text-secondary: #ada8b8;
     --glass-bg: rgba(255, 255, 255, 0.04);
-    --card-bg: #17151f;
+    --card-bg: #1e1b28;
     --glass-border: rgba(255, 255, 255, 0.13);
     --glass-blur: blur(12px);
     --transition-speed: 0.4s;
@@ -21,6 +23,7 @@
 }
 
 :root[data-theme='light'] {
+    --hero-bg: #f6f4fa;
     --bg-color: #f6f4fa;
     --accent-color: #6b4fbb;
     --accent-2: #1d7a64;
