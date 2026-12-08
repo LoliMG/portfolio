@@ -16,7 +16,7 @@ const Skills = () => {
                     {skillCategories.map((cat) => (
                         <GlassCard 
                             key={cat.id} 
-                            className={`bento-skill-card ${cat.isSpecial ? 'card-special' : ''}`} 
+                            className="bento-skill-card" 
                             variant="none"
                         >
                             <div className="bento-card-header">
@@ -31,20 +31,6 @@ const Skills = () => {
 
                             <div className="bento-skills-list">
                                 {cat.skills.map((skill, j) => {
-                                    if (skill.isHighlight) {
-                                        return (
-                                            <div key={j} className="skill-chip-highlight">
-                                                <div className="chip-icon-box" style={{ color: skill.color }}>
-                                                    <i className={`fas ${skill.icon}`}></i>
-                                                </div>
-                                                <div className="chip-content">
-                                                    <span className="chip-title">{skill.name}</span>
-                                                    {skill.subtitle && <span className="chip-subtitle">{skill.subtitle}</span>}
-                                                </div>
-                                            </div>
-                                        );
-                                    }
-
                                     if (skill.isLang) {
                                         return (
                                             <div key={j} className="skill-chip-lang">

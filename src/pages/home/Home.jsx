@@ -92,7 +92,6 @@ const Home = ({ autoScrollTo }) => {
         { icon: 'fa-html5', fab: true, color: '#E34F26', name: 'HTML5' },
         { icon: 'fa-css3-alt', fab: true, color: '#1572B6', name: 'CSS3' },
         { icon: 'fa-database', fab: false, color: '#4479A1', name: 'SQL' },
-        { icon: 'fa-brain', fab: false, color: 'var(--accent-color)', name: 'AI Dev' },
         { icon: 'fa-git-alt', fab: true, color: '#F05032', name: 'Git' },
         { icon: 'fa-figma', fab: true, color: '#F24E1E', name: 'Figma' }
     ];
@@ -213,16 +212,6 @@ const Home = ({ autoScrollTo }) => {
                         <div className="about-text">
                             <p>{t.about_p1}</p>
                             <p>{t.about_p2}</p>
-
-                            <div className="about-actions">
-                                <a 
-                                    href={t.cv_file} 
-                                    download 
-                                    className="btn cv-btn"
-                                >
-                                    <i className="fas fa-file-download"></i> {t.btn_cv}
-                                </a>
-                            </div>
 
                             <div className="about-contact">
                                 {socialLinks.map((link, index) => {

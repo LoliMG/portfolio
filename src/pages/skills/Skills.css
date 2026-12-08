@@ -123,58 +123,6 @@
             }
         }
 
-        /* Highlighted AI Card */
-        .skill-chip-highlight {
-            grid-column: 1 / -1;
-            background: color-mix(in srgb, var(--accent-color) 8%, transparent);
-            border: 1px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
-            padding: 14px 18px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            margin-bottom: 6px;
-            box-shadow: 0 4px 15px color-mix(in srgb, var(--accent-color) 10%, transparent);
-
-            .chip-icon-box {
-                width: 44px;
-                height: 44px;
-                border-radius: 10px;
-                background: color-mix(in srgb, var(--accent-color) 15%, transparent);
-                border: 1px solid color-mix(in srgb, var(--accent-color) 30%, transparent);
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                flex-shrink: 0;
-
-                i {
-                    font-size: 1.4rem;
-                }
-            }
-
-            .chip-content {
-                display: flex;
-                flex-direction: column;
-
-                .chip-title {
-                    font-size: 1rem;
-                    font-weight: 700;
-                    color: var(--text-primary);
-                }
-
-                .chip-subtitle {
-                    font-size: 0.78rem;
-                    color: var(--text-secondary);
-                    margin-top: 2px;
-                }
-            }
-
-            &:hover {
-                border-color: color-mix(in srgb, var(--accent-color) 60%, transparent);
-                box-shadow: 0 0 20px color-mix(in srgb, var(--accent-color) 25%, transparent);
-            }
-        }
-
         /* Language rows */
         .skill-chip-lang {
             background: rgba(255, 255, 255, 0.03);
@@ -239,11 +187,6 @@
                 background: #ffffff;
                 border-color: var(--accent-color);
             }
-        }
-
-        .skill-chip-highlight {
-            background: color-mix(in srgb, var(--accent-color) 6%, transparent);
-            border-color: color-mix(in srgb, var(--accent-color) 25%, transparent);
         }
 
         .skill-chip-lang {

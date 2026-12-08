@@ -39,23 +39,14 @@ export const getSkillsData = (t) => [
             { name: 'Git / GitHub', icon: 'fa-git-alt', fab: true, color: '#F05032' },
             { name: 'Figma', icon: 'fa-figma', fab: true, color: '#F24E1E' },
             { name: 'Scrum / Ágil', icon: 'fa-tasks', fab: false, color: 'var(--accent-color)' },
+            { name: t.skill_ai_dev, icon: 'fa-brain', fab: false, color: 'var(--accent-color)' },
         ]
     },
     {
-        id: 'ai-lang',
-        title: t.skill_cat_ai_lang,
-        icon: 'fa-brain',
-        badge: t.skill_badge_ai,
-        isSpecial: true,
+        id: 'languages',
+        title: t.skill_cat_lang,
+        icon: 'fa-globe',
         skills: [
-            { 
-                name: t.skill_ai_dev, 
-                subtitle: t.skill_ai_sub,
-                icon: 'fa-brain', 
-                fab: false, 
-                color: 'var(--accent-color)',
-                isHighlight: true 
-            },
             { 
                 name: t.lang_es, 
                 level: t.level_native, 
