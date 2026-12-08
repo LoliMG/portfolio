@@ -1,14 +1,17 @@
+/* Colour roles, same in both themes:
+   --accent-color (lilac) = actions and brand: main button, links, active menu, icons.
+   --accent-2 (mint)      = status and results: available, live demo, highlights, CV. */
 :root[data-theme='dark'] {
     --bg-color: #0a090d;
-    --accent-color: #c4a7ff;
-    --accent-2: #7ee8c7;
-    --accent-glow: rgba(196, 167, 255, 0.14);
-    --dot-color: rgba(196, 167, 255, 0.10);
+    --accent-color: #b794ff;
+    --accent-2: #6ff0bf;
+    --accent-glow: rgba(183, 148, 255, 0.22);
+    --dot-color: rgba(183, 148, 255, 0.10);
     --text-primary: #f4f2f7;
     --text-secondary: #ada8b8;
-    --glass-bg: rgba(255, 255, 255, 0.03);
-    --card-bg: #121118;
-    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --card-bg: #17151f;
+    --glass-border: rgba(255, 255, 255, 0.13);
     --glass-blur: blur(12px);
     --transition-speed: 0.4s;
     --nav-bg: rgba(10, 9, 13, 0.85);
@@ -36,24 +39,6 @@
     --modal-bg: rgba(255, 255, 255, 0.98);
     /* Ajuste de sombra en modo día para mayor limpieza lateral */
     --card-shadow: 0 4px 25px rgba(107, 79, 187, 0.08);
-}
-
-/* Light mode: each section gets its own pastel tint and accent (all accents pass WCAG AA on their tint) */
-:root[data-theme='light'] {
-    #about-me   { --accent-color: #6b4fbb; --section-tint: #f4f0ff; }
-    #projects   { --accent-color: #1d7a64; --section-tint: #eaf7f2; }
-    #experience { --accent-color: #b0532c; --section-tint: #fff3ec; }
-    #education  { --accent-color: #227a56; --section-tint: #edf8f2; }
-    #skills     { --accent-color: #a63d73; --section-tint: #fdf0f6; }
-
-    .section-block {
-        /* Redeclared here so they follow the section's accent, not the root one */
-        --accent-glow: color-mix(in srgb, var(--accent-color) 12%, transparent);
-        --accent-soft: color-mix(in srgb, var(--accent-color) 8%, transparent);
-        --glass-border: color-mix(in srgb, var(--accent-color) 20%, transparent);
-        --card-shadow: 0 4px 25px color-mix(in srgb, var(--accent-color) 10%, transparent);
-        background: linear-gradient(180deg, transparent, var(--section-tint) 10%, var(--section-tint) 90%, transparent);
-    }
 }
 
 * {

@@ -38,7 +38,7 @@ export const getSkillsData = (t) => [
         skills: [
             { name: 'Git / GitHub', icon: 'fa-git-alt', fab: true, color: '#F05032' },
             { name: 'Figma', icon: 'fa-figma', fab: true, color: '#F24E1E' },
-            { name: 'Scrum / Ágil', icon: 'fa-tasks', fab: false, color: '#06b6d4' },
+            { name: 'Scrum / Ágil', icon: 'fa-tasks', fab: false, color: 'var(--accent-color)' },
         ]
     },
     {
@@ -53,7 +53,7 @@ export const getSkillsData = (t) => [
                 subtitle: t.skill_ai_sub,
                 icon: 'fa-brain', 
                 fab: false, 
-                color: '#a855f7',
+                color: 'var(--accent-color)',
                 isHighlight: true 
             },
             { 
@@ -61,7 +61,7 @@ export const getSkillsData = (t) => [
                 level: t.level_native, 
                 icon: 'fa-globe-europe', 
                 fab: false, 
-                color: '#00d2ff',
+                color: 'var(--accent-color)',
                 isLang: true 
             },
             { 
@@ -69,7 +69,7 @@ export const getSkillsData = (t) => [
                 level: t.level_fluent, 
                 icon: 'fa-globe-americas', 
                 fab: false, 
-                color: '#3b82f6',
+                color: 'var(--accent-2)',
                 isLang: true 
             },
         ]

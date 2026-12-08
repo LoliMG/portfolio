@@ -94,7 +94,7 @@
 }
 
 .toast-notification i {
-    color: #10b981;
+    color: var(--accent-2);
     font-size: 1.2rem;
 }
 
@@ -130,7 +130,7 @@
         transform: translateX(-50%);
         width: 60px;
         height: 4px;
-        background: var(--accent-color);
+        background: linear-gradient(90deg, var(--accent-color), var(--accent-2));
         border-radius: 2px;
     }
 }
@@ -162,7 +162,8 @@
     letter-spacing: 0.05rem;
     background: var(--btn-fill);
     border: 1px solid var(--btn-fill);
-    color: var(--btn-fill);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--btn-fill) 30%, transparent);
     transition: color 0.4s;
 
     &::before {
@@ -174,18 +175,19 @@
         height: 100%;
         z-index: -1;
         background: var(--bg-color);
-        transform: skew(30deg);
+        /* Inverted from the original: filled at rest so the CTA stands out, the dark layer sweeps in on hover */
+        transform: translate3d(-115%, 0, 0) skew(30deg);
         transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
     }
 
     &:hover,
     &:focus-visible {
-        color: var(--bg-color);
+        color: var(--btn-fill);
     }
 
     &:hover::before,
     &:focus-visible::before {
-        transform: translate3d(100%, 0, 0);
+        transform: translate3d(0, 0, 0) skew(30deg);
     }
 
     &:focus-visible {
@@ -198,6 +200,10 @@
     --btn-fill: var(--accent-2);
 }
 
-:root[data-theme='light'] :is(.btn.primary-btn, .btn.cv-btn):is(:hover, :focus-visible) {
+:root[data-theme='light'] :is(.btn.primary-btn, .btn.cv-btn) {
     color: #ffffff;
+
+    &:is(:hover, :focus-visible) {
+        color: var(--btn-fill);
+    }
 }

@@ -92,7 +92,7 @@ const Home = ({ autoScrollTo }) => {
         { icon: 'fa-html5', fab: true, color: '#E34F26', name: 'HTML5' },
         { icon: 'fa-css3-alt', fab: true, color: '#1572B6', name: 'CSS3' },
         { icon: 'fa-database', fab: false, color: '#4479A1', name: 'SQL' },
-        { icon: 'fa-brain', fab: false, color: '#a855f7', name: 'AI Dev' },
+        { icon: 'fa-brain', fab: false, color: 'var(--accent-color)', name: 'AI Dev' },
         { icon: 'fa-git-alt', fab: true, color: '#F05032', name: 'Git' },
         { icon: 'fa-figma', fab: true, color: '#F24E1E', name: 'Figma' }
     ];
