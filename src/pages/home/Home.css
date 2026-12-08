@@ -205,7 +205,7 @@
     transform: translateY(10px);
     filter: blur(3px);
     animation: cascadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    animation-delay: calc(var(--char-index) * 0.02s);
+    animation-delay: calc(var(--char-index) * 0.008s);
 }
 
 .cascade-char.space {
@@ -215,22 +215,6 @@
 
 h1 .cascade-char {
     text-shadow: 0 0 18px var(--accent-glow), 0 0 2px color-mix(in srgb, var(--accent-color) 40%, transparent);
-    animation:
-        cascadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-        titleFloat 3s ease-in-out infinite alternate;
-    animation-delay:
-        calc(var(--char-index) * 0.02s),
-        calc(1.5s + var(--char-index) * 0.05s);
-}
-
-@keyframes titleFloat {
-    from {
-        transform: translateY(0);
-    }
-
-    to {
-        transform: translateY(-5px);
-    }
 }
 
 @keyframes cascadeIn {
@@ -263,8 +247,8 @@ h1 .cascade-char {
 
 .fade-in {
     opacity: 0;
-    animation: fadeInHome 0.8s ease forwards;
-    animation-delay: 1.5s;
+    animation: fadeInHome 0.6s ease forwards;
+    animation-delay: 0.3s;
 }
 
 /* Tech Slider */

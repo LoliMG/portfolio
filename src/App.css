@@ -46,6 +46,20 @@
         transform: none !important;
         transition: none !important;
     }
+
+    /* Hero: show everything at once, no cascade, fade or moving backgrounds */
+    .cascade-char,
+    .fade-in {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+    }
+
+    .hero,
+    .tech-track {
+        animation: none !important;
+    }
 }
 
 /* Section Divider */
