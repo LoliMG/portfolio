@@ -76,7 +76,7 @@ export const translations = {
         proj_data_5: "Plataforma para organizar eventos laborales y turnos de personal, sincronizada en ambos sentidos con Google Calendar. La desarrollé yo sola para un cliente y la entregué en 2 semanas.",
         proj_data_6: "Juego de dados por turnos para dos jugadores, inspirado en Knucklebones. Lógica y tablero en JavaScript puro, sin frameworks. Se puede jugar online.",
         proj_data_7: "Biblioteca personal en 3D que se recorre desde el navegador, con lector EPUB/PDF y diario de lecturas. Cada usuario tiene su biblioteca privada con Supabase Auth y reglas RLS.",
-        proj_data_8: "Web para un equipo de airsoft de Málaga con zona de miembros y panel por roles. Desarrollé un editor visual propio: el cliente edita textos, coloca imágenes arrastrándolas sobre una vista previa en vivo y publica sin tocar código."
+        proj_data_8: "Web para un equipo de airsoft de Málaga con zona de miembros y panel por roles. Desarrollé un editor visual propio inspirado en WordPress: el cliente edita textos, coloca imágenes arrastrándolas sobre una vista previa en vivo y publica sin tocar código."
     },
     en: {
         nav_home: "Home",
@@ -150,6 +150,6 @@ export const translations = {
         proj_data_5: "Platform for organizing work events and staff shifts, synced both ways with Google Calendar. I built it solo for a client and delivered it in 2 weeks.",
         proj_data_6: "Turn-based dice game for two players, inspired by Knucklebones. Logic and board in plain JavaScript, no frameworks. Playable online.",
         proj_data_7: "A personal 3D library you walk through in the browser, with an EPUB/PDF reader and a reading diary. Each user gets a private library through Supabase Auth and RLS policies.",
-        proj_data_8: "Website for an airsoft team in Málaga with a members area and role-based admin panel. I built a custom visual editor: the client edits texts, places images by dragging them onto a live preview and publishes without touching code."
+        proj_data_8: "Website for an airsoft team in Málaga with a members area and role-based admin panel. I built a custom WordPress-inspired visual editor: the client edits texts, places images by dragging them onto a live preview and publishes without touching code."
     }
 };
