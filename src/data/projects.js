@@ -11,8 +11,21 @@ const circularSlides = gallery('CircularScore', ['cs4', 'cs2', 'cs3', 'cs1']);
 const bookFlySlides = gallery('BookFly', ['bf1', 'bf2', 'bf3', 'bf4']);
 const matatenaSlides = gallery('Matatena', ['matatena1', 'matatena2', 'matatena3']);
 const gameroomSlides = gallery('GameroomLibrary', ['room-1', 'console', 'room-2', 'room-3']);
+const bravoGhostSlides = gallery('BravoGhost', ['1-home', '5-editor', '2-youtube', '3-instagram', '4-galeria', '6-panel']);
 
 export const getProjectsData = (t, openModal) => [
+    {
+        title: 'Bravo Ghost',
+        desc: t.proj_data_8,
+        badge: t.badge_client,
+        note: t.private_note,
+        isLive: false,
+        tags: ['React', 'Vite', 'React Bootstrap', 'Node.js', 'Express', 'JWT', 'YouTube Data API', 'Instagram Graph API'],
+        cover: bravoGhostSlides[0],
+        links: [
+            { type: 'gallery', action: () => openModal(bravoGhostSlides), label: t.gallery_btn }
+        ],
+    },
     {
         title: 'EventOS',
         desc: t.proj_data_5,

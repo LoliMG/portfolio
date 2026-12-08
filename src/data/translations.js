@@ -75,7 +75,8 @@ export const translations = {
         proj_data_3: "Diario de lectura para guardar libros, organizarlos por categorías y llevar el registro de lo que lees. React con Bootstrap en el frontend y API REST en Node.js/Express con MySQL.",
         proj_data_5: "Desarrollada para un cliente, yo sola y en 2 semanas. Plataforma para organizar eventos laborales y turnos de personal. Los eventos se sincronizan en ambos sentidos con Google Calendar, el acceso usa autenticación de Supabase y el backend sigue una arquitectura MVC en Node.js sobre PostgreSQL.",
         proj_data_6: "Juego de dados por turnos para dos jugadores, inspirado en Knucklebones. La lógica de puntuación y el tablero están hechos en JavaScript sin frameworks, con animaciones CSS. Se puede jugar online.",
-        proj_data_7: "Sala de lectura en 3D que se recorre desde el navegador para gestionar tu biblioteca: estanterías con tus libros, lector EPUB/PDF integrado, diario de lecturas y un jardín que sigue la hora y el tiempo reales de tu ciudad. Cada usuario tiene su biblioteca privada gracias a Supabase Auth y reglas RLS en PostgreSQL."
+        proj_data_7: "Sala de lectura en 3D que se recorre desde el navegador para gestionar tu biblioteca: estanterías con tus libros, lector EPUB/PDF integrado, diario de lecturas y un jardín que sigue la hora y el tiempo reales de tu ciudad. Cada usuario tiene su biblioteca privada gracias a Supabase Auth y reglas RLS en PostgreSQL.",
+        proj_data_8: "Web para un equipo de airsoft de Málaga, con zona privada para miembros y panel de administración por roles. Lo más destacado es el editor visual del home: el cliente cambia textos e imágenes arrastrándolas sobre una vista previa, guarda un borrador y lo publica sin tocar código. Integra YouTube e Instagram, con contadores de seguidores conectados a sus APIs. React con Bootstrap y API REST en Node.js/Express con sesiones JWT."
     },
     en: {
         nav_home: "Home",
@@ -148,6 +149,7 @@ export const translations = {
         proj_data_3: "Reading journal to save books, sort them into categories and keep track of what you read. React with Bootstrap on the frontend and a Node.js/Express REST API with MySQL.",
         proj_data_5: "Built for a client, solo, in 2 weeks. Platform for organizing work events and staff shifts. Events sync both ways with Google Calendar, sign-in uses Supabase Auth, and the backend follows an MVC structure in Node.js on PostgreSQL.",
         proj_data_6: "Turn-based dice game for two players, inspired by Knucklebones. Scoring logic and board are built in plain JavaScript with no frameworks, plus CSS animations. Playable online.",
-        proj_data_7: "A 3D reading room you walk through in the browser to manage your library: shelves with your books, a built-in EPUB/PDF reader, a reading diary and a garden that follows the real time and weather of your city. Each user gets a private library through Supabase Auth and PostgreSQL RLS policies."
+        proj_data_7: "A 3D reading room you walk through in the browser to manage your library: shelves with your books, a built-in EPUB/PDF reader, a reading diary and a garden that follows the real time and weather of your city. Each user gets a private library through Supabase Auth and PostgreSQL RLS policies.",
+        proj_data_8: "Website for an airsoft team in Málaga, with a private members area and a role-based admin panel. The highlight is the visual home editor: the client changes texts and images by dragging them onto a live preview, saves a draft and publishes it without touching code. YouTube and Instagram are built in, with follower counters connected to their APIs. React with Bootstrap and a Node.js/Express REST API with JWT sessions."
     }
 };
