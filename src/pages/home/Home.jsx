@@ -161,13 +161,6 @@ const Home = ({ autoScrollTo }) => {
                             </div>
                         </div>
                         <div className="highlight-card">
-                            <i className="fas fa-brain"></i>
-                            <div className="highlight-text">
-                                <strong>{t.stat_ai_title}</strong>
-                                <span>{t.stat_ai_desc}</span>
-                            </div>
-                        </div>
-                        <div className="highlight-card">
                             <i className="fas fa-briefcase"></i>
                             <div className="highlight-text">
                                 <strong>{t.stat_soft_title}</strong>
