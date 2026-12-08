@@ -70,13 +70,13 @@ export const translations = {
         cv_file: "/assets/CV/Loli_fs_es.pdf",
         btn_copy_email: "Copiar Email",
         email_copied: "¡Email copiado al portapapeles!",
-        proj_data_1: "App para crear hábitos y registrar el progreso diario. El frontend en React consume una API REST propia en Node.js/Express, con los datos en PostgreSQL (Supabase).",
-        proj_data_2: "Plataforma que mide el compromiso medioambiental de las empresas y forma a su plantilla. Desarrollada en Circular Score: paneles de usuario en React y API REST en Node.js/Express sobre MySQL.",
-        proj_data_3: "Diario de lectura para guardar libros, organizarlos por categorías y llevar el registro de lo que lees. React con Bootstrap en el frontend y API REST en Node.js/Express con MySQL.",
-        proj_data_5: "Desarrollada para un cliente, yo sola y en 2 semanas. Plataforma para organizar eventos laborales y turnos de personal. Los eventos se sincronizan en ambos sentidos con Google Calendar, el acceso usa autenticación de Supabase y el backend sigue una arquitectura MVC en Node.js sobre PostgreSQL.",
-        proj_data_6: "Juego de dados por turnos para dos jugadores, inspirado en Knucklebones. La lógica de puntuación y el tablero están hechos en JavaScript sin frameworks, con animaciones CSS. Se puede jugar online.",
-        proj_data_7: "Sala de lectura en 3D que se recorre desde el navegador para gestionar tu biblioteca: estanterías con tus libros, lector EPUB/PDF integrado, diario de lecturas y un jardín que sigue la hora y el tiempo reales de tu ciudad. Cada usuario tiene su biblioteca privada gracias a Supabase Auth y reglas RLS en PostgreSQL.",
-        proj_data_8: "Web para un equipo de airsoft de Málaga, con zona privada para miembros y panel de administración por roles. Lo más destacado es un editor visual propio al estilo de WordPress: el cliente edita los textos de cada sección desde un formulario, coloca imágenes arrastrándolas sobre una vista previa en vivo, guarda borradores y publica sin tocar código. Integra YouTube e Instagram, con contadores de seguidores conectados a sus APIs. React con Bootstrap y API REST en Node.js/Express con sesiones JWT."
+        proj_data_1: "App para crear hábitos y registrar el progreso diario, con frontend en React y API REST propia.",
+        proj_data_2: "Plataforma que mide el compromiso medioambiental de las empresas y forma a su plantilla. Desarrollada en Circular Score: paneles de usuario y API REST.",
+        proj_data_3: "Diario de lectura para guardar libros, organizarlos por categorías y llevar el registro de lo que lees, con API REST propia.",
+        proj_data_5: "Plataforma para organizar eventos laborales y turnos de personal, sincronizada en ambos sentidos con Google Calendar. La desarrollé yo sola para un cliente y la entregué en 2 semanas.",
+        proj_data_6: "Juego de dados por turnos para dos jugadores, inspirado en Knucklebones. Lógica y tablero en JavaScript puro, sin frameworks. Se puede jugar online.",
+        proj_data_7: "Biblioteca personal en 3D que se recorre desde el navegador, con lector EPUB/PDF y diario de lecturas. Cada usuario tiene su biblioteca privada con Supabase Auth y reglas RLS.",
+        proj_data_8: "Web para un equipo de airsoft de Málaga con zona de miembros y panel por roles. Desarrollé un editor visual propio: el cliente edita textos, coloca imágenes arrastrándolas sobre una vista previa en vivo y publica sin tocar código."
     },
     en: {
         nav_home: "Home",
@@ -144,12 +144,12 @@ export const translations = {
         cv_file: "/assets/CV/Loli_fs_en.pdf",
         btn_copy_email: "Copy Email",
         email_copied: "Email copied to clipboard!",
-        proj_data_1: "App for building habits and logging daily progress. The React frontend consumes a custom Node.js/Express REST API, with data stored in PostgreSQL (Supabase).",
-        proj_data_2: "Platform that measures companies' environmental commitment and trains their staff. Built at Circular Score: React user dashboards and a Node.js/Express REST API on MySQL.",
-        proj_data_3: "Reading journal to save books, sort them into categories and keep track of what you read. React with Bootstrap on the frontend and a Node.js/Express REST API with MySQL.",
-        proj_data_5: "Built for a client, solo, in 2 weeks. Platform for organizing work events and staff shifts. Events sync both ways with Google Calendar, sign-in uses Supabase Auth, and the backend follows an MVC structure in Node.js on PostgreSQL.",
-        proj_data_6: "Turn-based dice game for two players, inspired by Knucklebones. Scoring logic and board are built in plain JavaScript with no frameworks, plus CSS animations. Playable online.",
-        proj_data_7: "A 3D reading room you walk through in the browser to manage your library: shelves with your books, a built-in EPUB/PDF reader, a reading diary and a garden that follows the real time and weather of your city. Each user gets a private library through Supabase Auth and PostgreSQL RLS policies.",
-        proj_data_8: "Website for an airsoft team in Málaga, with a private members area and a role-based admin panel. The highlight is a custom WordPress-style visual editor: the client edits each section's texts through a form, places images by dragging them onto a live preview, saves drafts and publishes without touching code. YouTube and Instagram are built in, with follower counters connected to their APIs. React with Bootstrap and a Node.js/Express REST API with JWT sessions."
+        proj_data_1: "App for building habits and logging daily progress, with a React frontend and a custom REST API.",
+        proj_data_2: "Platform that measures companies' environmental commitment and trains their staff. Built at Circular Score: user dashboards and REST API.",
+        proj_data_3: "Reading journal to save books, sort them into categories and keep track of what you read, with a custom REST API.",
+        proj_data_5: "Platform for organizing work events and staff shifts, synced both ways with Google Calendar. I built it solo for a client and delivered it in 2 weeks.",
+        proj_data_6: "Turn-based dice game for two players, inspired by Knucklebones. Logic and board in plain JavaScript, no frameworks. Playable online.",
+        proj_data_7: "A personal 3D library you walk through in the browser, with an EPUB/PDF reader and a reading diary. Each user gets a private library through Supabase Auth and RLS policies.",
+        proj_data_8: "Website for an airsoft team in Málaga with a members area and role-based admin panel. I built a custom visual editor: the client edits texts, places images by dragging them onto a live preview and publishes without touching code."
     }
 };

@@ -20,7 +20,7 @@ export const getProjectsData = (t, openModal) => [
         badge: t.badge_client,
         note: t.private_note,
         isLive: false,
-        tags: ['React', 'Vite', 'React Bootstrap', 'Node.js', 'Express', 'JWT', 'YouTube Data API', 'Instagram Graph API'],
+        tags: ['React', 'Node.js', 'Express', 'JWT', 'YouTube & Instagram APIs'],
         cover: bravoGhostSlides[0],
         links: [
             { type: 'gallery', action: () => openModal(bravoGhostSlides), label: t.gallery_btn }
@@ -32,7 +32,7 @@ export const getProjectsData = (t, openModal) => [
         badge: t.badge_client,
         note: t.private_note,
         isLive: false,
-        tags: ['React', 'Node.js', 'Express', 'Google Calendar API', 'PostgreSQL', 'Supabase'],
+        tags: ['React', 'Node.js', 'PostgreSQL', 'Supabase', 'Google Calendar API'],
         cover: eventosSlides[0],
         links: [
             { type: 'gallery', action: () => openModal(eventosSlides), label: t.gallery_btn }
@@ -44,7 +44,7 @@ export const getProjectsData = (t, openModal) => [
         badge: t.badge_client,
         note: t.private_note,
         isLive: false,
-        tags: ['React', 'Bootstrap', 'CSS3', 'Node.js', 'Express', 'MySQL', 'Vite'],
+        tags: ['React', 'Node.js', 'Express', 'MySQL'],
         cover: circularSlides[0],
         links: [
             { type: 'gallery', action: () => openModal(circularSlides), label: t.gallery_btn }
@@ -55,7 +55,7 @@ export const getProjectsData = (t, openModal) => [
         desc: t.proj_data_7,
         badge: '🟢 Live Demo',
         isLive: true,
-        tags: ['React', 'TypeScript', 'Three.js', 'React Three Fiber', 'Supabase', 'PostgreSQL', 'Vercel'],
+        tags: ['React', 'TypeScript', 'Three.js', 'Supabase', 'PostgreSQL'],
         cover: gameroomSlides[0],
         links: [
             { type: 'app', url: 'https://gameroom-library.vercel.app' },
@@ -68,7 +68,7 @@ export const getProjectsData = (t, openModal) => [
         desc: t.proj_data_1,
         badge: '⚡ Fullstack App',
         isLive: false,
-        tags: ['React', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'Supabase', 'Vercel'],
+        tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Supabase'],
         cover: goodHabitSlides[0],
         links: [
             { type: 'gallery', action: () => openModal(goodHabitSlides), label: t.gallery_btn },
@@ -80,7 +80,7 @@ export const getProjectsData = (t, openModal) => [
         desc: t.proj_data_3,
         badge: '📚 Fullstack App',
         isLive: false,
-        tags: ['React', 'Vite', 'Bootstrap', 'CSS3', 'Node.js', 'MySQL'],
+        tags: ['React', 'Bootstrap', 'Node.js', 'Express', 'MySQL'],
         cover: bookFlySlides[0],
         links: [
             { type: 'gallery', action: () => openModal(bookFlySlides), label: t.gallery_btn },
@@ -92,7 +92,7 @@ export const getProjectsData = (t, openModal) => [
         desc: t.proj_data_6,
         badge: '🟢 Live Demo',
         isLive: true,
-        tags: ['HTML5', 'CSS3', 'JavaScript', 'Vercel'],
+        tags: ['HTML5', 'CSS3', 'JavaScript'],
         cover: matatenaSlides[0],
         links: [
             { type: 'app', url: 'https://matatena-eight.vercel.app/' },
