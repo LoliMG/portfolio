@@ -18,11 +18,12 @@ export const getProjectsData = (t, openModal) => [
         title: 'Bravo Ghost',
         desc: t.proj_data_8,
         badge: t.badge_client,
-        note: t.private_note,
+        note: t.private_code_note,
         isLive: false,
         tags: ['React', 'Node.js', 'Express', 'JWT', 'YouTube & Instagram APIs'],
         cover: bravoGhostSlides[0],
         links: [
+            { type: 'app', url: 'https://bravoghost.com/', label: 'Web' },
             { type: 'gallery', action: () => openModal(bravoGhostSlides), label: t.gallery_btn }
         ],
     },
