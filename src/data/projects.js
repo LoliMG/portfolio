@@ -34,18 +34,18 @@ export const getClientProjects = (t) => [
 
 export const getOwnProjects = (t) => [
     {
+        title: 'SkyTure',
+        desc: t.proj_data_9,
+        tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT'],
+        slides: gallery('SkyTure', ['canvas', 'arbol', 'escaleta', 'personajes', 'mundo', 'cronologia', 'inspiracion', 'login']),
+    },
+    {
         title: 'Gameroom Library',
         desc: t.proj_data_7,
         tags: ['React', 'TypeScript', 'Three.js', 'Supabase', 'PostgreSQL'],
         slides: gallery('GameroomLibrary', ['room-1', 'room-3', 'room-2', 'console']),
         web: 'https://gameroom-library.vercel.app',
         repo: 'https://github.com/LoliMG/Gameroom-Library',
-    },
-    {
-        title: 'SkyTure',
-        desc: t.proj_data_9,
-        tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT'],
-        slides: gallery('SkyTure', ['canvas', 'arbol', 'escaleta', 'personajes', 'mundo', 'cronologia', 'inspiracion', 'login']),
     },
     {
         title: 'GoodHabits',
@@ -74,6 +74,6 @@ export const getOwnProjects = (t) => [
 // Bravo Ghost es el que se ve al abrir la página (ver START en Carousel.jsx)
 export const getCarouselProjects = (t) => {
     const [bravoGhost, , circularScore] = getClientProjects(t);
-    const [gameroom, skyTure, goodHabits, bookFly, matatena] = getOwnProjects(t);
+    const [skyTure, gameroom, goodHabits, bookFly, matatena] = getOwnProjects(t);
     return [circularScore, gameroom, bravoGhost, skyTure, bookFly, goodHabits, matatena];
 };
