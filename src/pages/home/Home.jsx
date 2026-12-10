@@ -46,16 +46,30 @@ const Home = () => {
                     <div>
                         <p className="hero-intro">{t.hero_p}</p>
                         <div className="hero-actions">
-                            <Link to="/projects" className="btn btn-primary">{t.btn_work}</Link>
-                            <a href={links.github} target="_blank" rel="noopener noreferrer" className="btn">
-                                <i className="fab fa-github" aria-hidden="true"></i> GitHub
-                            </a>
+                            <Link to="/about-me" className="btn btn-primary">{t.btn_contact}</Link>
+                            <Link to="/projects" className="btn">{t.btn_work}</Link>
                         </div>
                     </div>
                 </div>
 
                 <Carousel openGallery={setGallery} />
             </div>
+
+            <Section id="services" title={t.services_title}>
+                <ul className="perks services">
+                    {[
+                        { icon: 'fa-store', title: t.service_web, text: t.service_web_p },
+                        { icon: 'fa-layer-group', title: t.service_app, text: t.service_app_p },
+                        { icon: 'fa-arrows-rotate', title: t.service_update, text: t.service_update_p },
+                    ].map(({ icon, title, text }) => (
+                        <li key={icon} className="card">
+                            <span className="icon-tile"><i className={`fas ${icon}`} aria-hidden="true"></i></span>
+                            <h3>{title}</h3>
+                            <p>{text}</p>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
 
             <Projects openGallery={setGallery} />
 
@@ -118,10 +132,16 @@ const Home = () => {
                     </ul>
 
                     <div className="contact">
-                        <h2>{t.contact_title}</h2>
+                        <div>
+                            <h2>{t.contact_title}</h2>
+                            <p>{t.contact_p}</p>
+                        </div>
                         <div className="contact-links">
                             <a className="btn btn-primary contact-main" href={`mailto:${links.email}`}>
                                 <i className="fas fa-envelope" aria-hidden="true"></i> {t.btn_email}
+                            </a>
+                            <a className="btn btn-primary contact-main" href={`https://wa.me/${links.whatsapp}?text=${encodeURIComponent(t.whatsapp_text)}`} target="_blank" rel="noopener noreferrer">
+                                <i className="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp
                             </a>
                             <a className="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">
                                 <i className="fab fa-linkedin" aria-hidden="true"></i> LinkedIn

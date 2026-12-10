@@ -85,7 +85,23 @@
     }
 }
 
-/* Shared by skills, education and the perks */
+.services {
+    .card {
+        padding: clamp(1.5rem, 3vw, 2.75rem);
+    }
+
+    h3 {
+        margin-top: 1.75rem;
+        font-size: 1.5rem;
+    }
+
+    p {
+        margin-top: 0.9rem;
+        font-size: 1.1rem;
+    }
+}
+
+/* Shared by services, skills, education and the perks */
 .card {
     padding: clamp(1.25rem, 2.2vw, 1.75rem);
     border: 1px solid var(--line);
@@ -214,6 +230,10 @@
     margin-top: min(2.5rem, 4svh);
     padding-top: min(2.5rem, 4svh);
     border-top: 1px solid var(--line);
+
+    p {
+        margin-top: 0.75rem;
+    }
 }
 
 .contact-links {
@@ -226,8 +246,8 @@
     }
 
     .contact-main {
-        flex-basis: 100%;
-        padding: 1rem 2rem;
+        flex-basis: max(13rem, 40%); /* two per row, or one on mobile */
+        padding: 1rem 1.5rem;
         font-size: 1.2rem;
     }
 }

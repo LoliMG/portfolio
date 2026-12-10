@@ -4,6 +4,7 @@
  */
 
 export const getNavigationData = (t) => [
+    { name: t.nav_services, id: 'services' },
     { name: t.projects_title, id: 'projects' },
     { name: t.skills_title, id: 'skills' },
     { name: t.edu_title, id: 'education' },
