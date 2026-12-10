@@ -7,7 +7,9 @@ const Project = ({ proj, className = '', openGallery }) => {
 
     return (
         <article className={`project ${className}`}>
-            <img className="project-cover" src={proj.slides[0]} alt="" loading="lazy" />
+            <div className="project-cover">
+                <img src={proj.slides[0]} alt="" loading="lazy" />
+            </div>
             <div className="project-info">
                 <h3>{proj.title}</h3>
                 <p>{proj.desc}</p>

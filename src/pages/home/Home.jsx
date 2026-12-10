@@ -86,7 +86,6 @@ const Home = () => {
                             <span className="icon-tile"><i className={course.icon} aria-hidden="true"></i></span>
                             <h3>{course.title}</h3>
                             <p className="card-place">{course.school}</p>
-                            <span className="date-pill">{course.year}</span>
                         </li>
                     ))}
                 </ul>

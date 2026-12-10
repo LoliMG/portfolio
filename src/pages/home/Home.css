@@ -112,16 +112,6 @@
     font-size: 1.4rem;
 }
 
-.date-pill {
-    display: inline-block;
-    padding: 0.2rem 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    color: var(--muted);
-    font-size: 0.9rem;
-    font-variant-numeric: tabular-nums;
-}
-
 .edu-grid,
 .skill-groups {
     display: grid;
@@ -141,14 +131,6 @@
 
     h3 {
         margin-top: 1.25rem;
-    }
-
-    .card-place {
-        margin-bottom: 1.25rem;
-    }
-
-    .date-pill {
-        margin-top: auto;
     }
 }
 

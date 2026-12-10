@@ -1,15 +1,47 @@
 .project-cover {
-    width: 100%;
-    aspect-ratio: 2;
-    object-fit: cover;
-    object-position: top;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    transition: border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+    isolation: isolate;
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2;
+        object-fit: cover;
+        object-position: top;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+}
+
+/* Soft light travelling around the image: a rotating gradient behind it, only its edge shows */
+@property --light-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-cover::before {
+        content: '';
+        position: absolute;
+        inset: -3px;
+        z-index: -1;
+        border-radius: 15px;
+        background: conic-gradient(from var(--light-angle), transparent 50%, var(--blue) 70%, var(--accent) 85%, transparent);
+        filter: blur(4px);
+        animation: light-travel 7s linear infinite;
+    }
+}
+
+@keyframes light-travel {
+    to {
+        --light-angle: 360deg;
+    }
 }
 
 /* The card stays still on hover: only the border lights up */
-.project:hover .project-cover {
+.project:hover .project-cover img {
     border-color: var(--accent);
     box-shadow: 0 0 0 1px var(--accent), 0 8px 28px color-mix(in srgb, var(--blue) 35%, transparent);
 }
