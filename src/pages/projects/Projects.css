@@ -10,7 +10,6 @@
         object-position: top;
         border: 1px solid var(--line);
         border-radius: 12px;
-        transition: border-color 0.3s, box-shadow 0.3s;
     }
 }
 
@@ -38,12 +37,6 @@
     to {
         --light-angle: 360deg;
     }
-}
-
-/* The card stays still on hover: only the border lights up */
-.project:hover .project-cover img {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 1px var(--accent), 0 8px 28px color-mix(in srgb, var(--blue) 35%, transparent);
 }
 
 .project-info {
