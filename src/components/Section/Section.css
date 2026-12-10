@@ -1,0 +1,9 @@
+.section {
+    padding-block: clamp(3.5rem, 7vw, 6rem);
+    scroll-margin-top: 40px; /* sticky header, minus part of the padding */
+}
+
+/* Alternate tones so each section reads as its own block */
+.section:nth-of-type(odd) {
+    background: var(--bg-alt);
+}

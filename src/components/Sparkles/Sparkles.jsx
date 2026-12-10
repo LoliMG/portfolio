@@ -7,7 +7,7 @@ const Sparkles = () => {
 
         const createSparkle = (x, y) => {
             const sparkle = document.createElement('div');
-            sparkle.classList.add('sparkle');
+            sparkle.className = Math.random() < 0.5 ? 'sparkle' : 'sparkle is-white';
             sparkle.style.left = `${x}px`;
             sparkle.style.top = `${y}px`;
             const dx = (Math.random() - 0.5) * 100;

@@ -1,0 +1,88 @@
+.carousel {
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.carousel-track {
+    --slide: min(80vw, max(880px, 54vw));
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1.75rem);
+    padding: 4px calc(50% - var(--slide) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+
+    li {
+        flex: 0 0 var(--slide);
+        scroll-snap-align: center;
+    }
+}
+
+.carousel-slide {
+    display: block;
+    width: 100%;
+    border: 0;
+    border-radius: 16px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    img {
+        width: 100%;
+        aspect-ratio: 2.05;
+        object-fit: cover;
+        object-position: top;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        transition: border-color 0.3s;
+    }
+
+    &:hover img {
+        border-color: var(--accent);
+    }
+
+    span {
+        display: block;
+        padding-top: 0.75rem;
+    }
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .carousel-track {
+        scroll-behavior: smooth;
+    }
+
+    /* The centred slide is full size and the others recede as they leave it.
+       Browsers without scroll-driven animations show every slide at full size. */
+    @supports (animation-timeline: view(inline)) {
+        .carousel-slide {
+            animation: recede linear both;
+            animation-timeline: --slide;
+        }
+
+        .carousel-track li {
+            view-timeline: --slide inline;
+        }
+    }
+}
+
+@keyframes recede {
+    0%,
+    100% {
+        transform: scale(0.8);
+        opacity: 0.35;
+    }
+    50% {
+        transform: none;
+        opacity: 1;
+    }
+}

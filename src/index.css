@@ -1,47 +1,28 @@
-/* Colour roles, same in both themes:
-   --accent-color (lilac) = actions and brand: main button, links, active menu, icons.
-   --accent-2 (mint)      = status and results: available, live demo, highlights, CV. */
-:root[data-theme='dark'] {
-    /* The hero is much darker than the rest so the first screen stands apart */
-    --hero-bg: #030204;
-    --bg-color: #15131c;
-    --accent-color: #b794ff;
-    --accent-2: #6ff0bf;
-    --accent-glow: rgba(183, 148, 255, 0.22);
-    --dot-color: rgba(183, 148, 255, 0.10);
-    --text-primary: #f4f2f7;
-    --text-secondary: #ada8b8;
-    --glass-bg: rgba(255, 255, 255, 0.04);
-    --card-bg: #1e1b28;
-    --glass-border: rgba(255, 255, 255, 0.13);
-    --glass-blur: blur(12px);
-    --transition-speed: 0.4s;
-    --nav-bg: rgba(10, 9, 13, 0.85);
-    --modal-bg: rgba(10, 9, 13, 0.98);
-    /* Sombras más cortas y precisas para evitar colisiones laterales */
-    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+/* Palette: black and white carry the page. Blue marks the main button and links,
+   and tints the panels (featured project, contact) and alternate sections. */
+:root {
+    color-scheme: dark;
+    --bg: #0a0b0d;
+    --bg-alt: #121725;
+    --panel: #1c2849;
+    --glow: rgba(60, 92, 190, 0.3);
+    --line: rgba(255, 255, 255, 0.16);
+    --text: #f6f7f9;
+    --muted: #aeb4c2;
+    --blue: #3157d0;
+    --accent: #93abf7; /* blue light enough to read on black */
 }
 
 :root[data-theme='light'] {
-    --hero-bg: #f6f4fa;
-    --bg-color: #f6f4fa;
-    --accent-color: #6b4fbb;
-    --accent-2: #1d7a64;
-    --accent-glow: rgba(107, 79, 187, 0.12);
-    --accent-soft: rgba(107, 79, 187, 0.08);
-    --dot-color: rgba(107, 79, 187, 0.14);
-    --text-primary: #1c1726;
-    --text-secondary: #4a4458;
-    /* WCAG AA > 5.5:1 contrast */
-    --glass-bg: rgba(255, 255, 255, 0.92);
-    --card-bg: #ffffff;
-    --glass-border: rgba(107, 79, 187, 0.16);
-    --glass-blur: blur(10px);
-    --transition-speed: 0.4s;
-    --nav-bg: rgba(240, 236, 248, 0.88);
-    --modal-bg: rgba(255, 255, 255, 0.98);
-    /* Ajuste de sombra en modo día para mayor limpieza lateral */
-    --card-shadow: 0 4px 25px rgba(107, 79, 187, 0.08);
+    color-scheme: light;
+    --bg: #ffffff;
+    --bg-alt: #eef2fa;
+    --panel: #dbe5fa;
+    --glow: rgba(120, 152, 235, 0.32);
+    --line: rgba(10, 11, 13, 0.16);
+    --text: #0a0b0d;
+    --muted: #535965;
+    --accent: #2c4fc4;
 }
 
 * {
@@ -50,48 +31,137 @@
     box-sizing: border-box;
 }
 
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
+html {
+    scrollbar-color: var(--muted) var(--bg);
 }
 
-::-webkit-scrollbar-track {
-    background: var(--bg-color);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--glass-border);
-    border-radius: 10px;
-    border: 2px solid var(--bg-color);
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-color);
-}
-
-/* Firefox */
-* {
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent-color) var(--bg-color);
-}
-
-h1, h2, h3, .section-title, .logo {
-    font-family: 'Oswald', 'Outfit', sans-serif;
-    letter-spacing: 0.02em;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body {
-    font-family: 'Outfit', sans-serif;
-    background-color: var(--bg-color);
-    background-image:
-        radial-gradient(circle at top right, var(--accent-glow) 0%, transparent 65%),
-        radial-gradient(circle at bottom left, var(--accent-glow) 0%, transparent 65%),
-        radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
-    background-size: 100% 100%, 100% 100%, 26px 26px;
-    background-attachment: fixed;
-    color: var(--text-primary);
-    overflow-x: hidden;
+    font-family: 'Archivo', system-ui, sans-serif;
+    font-size: 1.0625rem;
     line-height: 1.6;
-    transition: background-color 0.5s ease, color 0.5s ease;
+    background: var(--bg);
+    color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+    font-stretch: 112%;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+p {
+    max-width: 62ch;
+    text-wrap: pretty;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.container {
+    width: min(100% - clamp(2.5rem, 8vw, 10rem), 1440px);
+    margin-inline: auto;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* From Uiverse.io by BHARGAVPATEL1244 - https://uiverse.io/BHARGAVPATEL1244/great-catfish-18
+   MIT License, Copyright (c) BHARGAVPATEL1244
+   Adapted: theme colours, filled at rest with the layer sweeping in on hover,
+   `isolation` instead of an inner <span>, focus outline kept. */
+.btn {
+    --sweep: var(--text);
+    --sweep-ink: var(--bg);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    padding: 0.7rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.4s;
+
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 -20%;
+        z-index: -1;
+        background: var(--sweep);
+        transform: translateX(-110%) skew(30deg);
+        transition: transform 0.4s cubic-bezier(0.3, 1, 0.8, 1);
+    }
+
+    &:focus-visible {
+        color: var(--sweep-ink);
+
+        &::before {
+            transform: skew(30deg);
+        }
+    }
+
+    /* Touch screens keep :hover after a tap, so only real pointers get it */
+    @media (hover: hover) {
+        &:hover {
+            color: var(--sweep-ink);
+
+            &::before {
+                transform: skew(30deg);
+            }
+        }
+    }
+}
+
+.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn::before {
+        transition: none;
+    }
 }

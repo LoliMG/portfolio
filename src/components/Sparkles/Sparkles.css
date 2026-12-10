@@ -1,19 +1,23 @@
 .sparkle {
     position: fixed;
-    width: 6px;
-    height: 6px;
-    background: var(--accent-color);
     border-radius: 50%;
     pointer-events: none;
     z-index: 9999;
-    box-shadow: 0 0 10px var(--accent-color), 0 0 20px var(--accent-glow);
+    background: #4f78ff;
+    box-shadow: 0 0 10px #4f78ff;
     animation: sparkleAnim 1.6s ease-out forwards;
+}
+
+/* The blue halo keeps white sparkles visible on the light theme */
+.sparkle.is-white {
+    background: #ffffff;
+    box-shadow: 0 0 8px 1px #4f78ff;
 }
 
 @keyframes sparkleAnim {
     0% {
         transform: translate(0, 0) scale(1);
-        opacity: 0.6;
+        opacity: 0.8;
     }
     100% {
         transform: translate(var(--dx), var(--dy)) scale(0);

@@ -1,265 +1,146 @@
-import React, { useState, useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import { socialLinks } from '../../data/socials';
+import { links } from '../../data/socials';
+import { getNavigationData } from '../../data/navigation';
+import { getEducationData } from '../../data/education';
+import { getSkillsData } from '../../data/skills';
+import Carousel from '../../components/Carousel/Carousel';
+import GalleryModal from '../../components/GalleryModal/GalleryModal';
+import Section from '../../components/Section/Section';
 import Projects from '../projects/Projects';
-import Experience from '../experience/Experience';
-import Education from '../education/Education';
-import Skills from '../skills/Skills';
+import NotFoundError from '../NotFound/NotFoundError';
 import './Home.css';
 
-// .section-block has scroll-margin-top for the fixed navbar
-const scrollToSection = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+const sectionIds = getNavigationData({}).map(({ id }) => id);
 
-const Home = ({ autoScrollTo }) => {
+const Home = () => {
     const { t } = useLanguage();
-    const [toastMessage, setToastMessage] = useState(null);
+    const { section } = useParams();
+    const { key } = useLocation();
+    const [copied, setCopied] = useState(false);
+    const [gallery, setGallery] = useState(null);
+    const closeGallery = useCallback(() => setGallery(null), []);
 
+    // `key` changes on every click, so the same menu link scrolls again.
+    // On first load ('default') jump straight to the section: a smooth scroll gets cut while the page loads.
+    // Without a section, keep the browser's own scroll position.
     useEffect(() => {
-        if (autoScrollTo) {
-            setTimeout(() => scrollToSection(autoScrollTo), 100);
-        }
-    }, [autoScrollTo]);
+        if (section) document.getElementById(section)?.scrollIntoView({ behavior: key === 'default' ? 'instant' : 'auto' });
+        else if (key !== 'default') window.scrollTo(0, 0);
+    }, [section, key]);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-revealed');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -40px 0px'
-        });
-
-        const targets = document.querySelectorAll('.reveal-on-scroll');
-        targets.forEach(el => observer.observe(el));
-
-        return () => observer.disconnect();
-    }, []);
-
-    const handleCopyEmail = (email) => {
-        navigator.clipboard.writeText(email);
-        setToastMessage(t.email_copied);
-        setTimeout(() => {
-            setToastMessage(null);
-        }, 3000);
+    const copyEmail = async () => {
+        await navigator.clipboard.writeText(links.email);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 3000);
     };
 
-    const renderCascadingText = (text, startIndex = 0) => {
-        let currentIdx = startIndex;
-        // Screen readers get the plain text; the per-letter spans are visual only.
-        const letters = text.split(' ').map((word, wordIdx, arr) => {
-            const wordChars = word.split('').map((char, charIdx) => (
-                <span 
-                    key={charIdx} 
-                    className="cascade-char" 
-                    style={{ '--char-index': currentIdx++ }}
-                >
-                    {char}
-                </span>
-            ));
-            
-            const spaceIdx = currentIdx++;
-            
-            return (
-                <span key={wordIdx} className="word-wrapper">
-                    <span className="word-chars">{wordChars}</span>
-                    {wordIdx < arr.length - 1 && (
-                        <span 
-                            className="cascade-char space" 
-                            style={{ '--char-index': spaceIdx }}
-                        >
-                            &nbsp;
-                        </span>
-                    )}
-                </span>
-            );
-        });
-        return (
-            <>
-                <span className="sr-only">{text}</span>
-                <span aria-hidden="true">{letters}</span>
-            </>
-        );
-    };
-
-    const techLogos = [
-        { icon: 'fa-react', fab: true, color: '#61DAFB', name: 'React' },
-        { icon: 'fa-js', fab: true, color: '#F7DF1E', name: 'JS' },
-        { icon: 'fa-node-js', fab: true, color: '#339933', name: 'Node.js' },
-        { icon: 'fa-html5', fab: true, color: '#E34F26', name: 'HTML5' },
-        { icon: 'fa-css3-alt', fab: true, color: '#1572B6', name: 'CSS3' },
-        { icon: 'fa-database', fab: false, color: '#4479A1', name: 'SQL' },
-        { icon: 'fa-git-alt', fab: true, color: '#F05032', name: 'Git' },
-        { icon: 'fa-figma', fab: true, color: '#F24E1E', name: 'Figma' }
-    ];
-
-    const heroName = "Loli Mariscal";
-    const heroRole = "Fullstack Web Developer";
+    if (section && !sectionIds.includes(section)) return <NotFoundError />;
 
     return (
-        <div className="page active home-page">
-            {/* Toast Notification */}
-            {toastMessage && (
-                <div className="toast-notification">
-                    <i className="fas fa-check-circle"></i>
-                    <span>{toastMessage}</span>
-                </div>
-            )}
-
-            {/* Hero Section */}
-            <section id="hero" className="hero">
-                <div className="hero-content" key={heroRole}>
-                    <div className="status-badge fade-in">
-                        <span className="status-dot"></span>
-                        <span>{t.status_available}</span>
-                    </div>
-
-                    <p className="cascade-container hero-greeting">
-                        {renderCascadingText(t.hero_hi)}
-                        <span className="accent">
-                            {renderCascadingText(heroName, t.hero_hi.length)}
-                        </span>
-                    </p>
-                    <h1 className="cascade-container">
-                        {renderCascadingText(heroRole, t.hero_hi.length + heroName.length)}
-                    </h1>
-                    <p className="cascade-container">
-                        {renderCascadingText(t.hero_p, t.hero_hi.length + heroName.length + heroRole.length)}
-                    </p>
-
-                    <div className="cta-container fade-in">
-                        <a 
-                            href="#projects" 
-                            onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }} 
-                            className="btn primary-btn"
-                        >
-                            {t.btn_work}
-                        </a>
-                        <a 
-                            href={t.cv_file} 
-                            download 
-                            className="btn cv-btn" 
-                            title={t.btn_cv}
-                        >
-                            <i className="fas fa-file-download"></i> {t.btn_cv}
-                        </a>
-                        <a href="https://github.com/LoliMG" target="_blank" rel="noopener noreferrer" className="btn secondary-btn">
-                            <i className="fab fa-github"></i> GitHub
-                        </a>
-                    </div>
-
-                    {/* Recruiter Quick Highlights */}
-                    <div className="recruiter-highlights fade-in">
-                        <div className="highlight-card">
-                            <i className="fas fa-layer-group"></i>
-                            <div className="highlight-text">
-                                <strong>{t.stat_stack_title}</strong>
-                                <span>{t.stat_stack_desc}</span>
-                            </div>
-                        </div>
-                        <div className="highlight-card">
-                            <i className="fas fa-briefcase"></i>
-                            <div className="highlight-text">
-                                <strong>{t.stat_soft_title}</strong>
-                                <span>{t.stat_soft_desc}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Tech Slider */}
-                    <div className="tech-slider fade-in">
-                        <div className="tech-track">
-                            {[...techLogos, ...techLogos].map((tech, i) => (
-                                <div key={i} className="tech-item">
-                                    <i className={`${tech.fab ? 'fab' : 'fas'} ${tech.icon}`} style={{ color: tech.color }}></i>
-                                    <span className="tech-name">{tech.name}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-
-                    <div className="scroll-down-container fade-in">
-                        <div className="scroll-down">
-                            <a href="#about-me" onClick={(e) => { e.preventDefault(); scrollToSection('about-me'); }}>
-                                <span>{t.scroll_about}</span>
-                                <i className="fas fa-chevron-down"></i>
+        <>
+            <div className="intro">
+                <div className="hero container">
+                    <h1>{t.hero_title}</h1>
+                    <div>
+                        <p className="hero-intro">{t.hero_p}</p>
+                        <div className="hero-actions">
+                            <Link to="/projects" className="btn btn-primary">{t.btn_work}</Link>
+                            <a href={links.github} target="_blank" rel="noopener noreferrer" className="btn">
+                                <i className="fab fa-github" aria-hidden="true"></i> GitHub
                             </a>
                         </div>
                     </div>
                 </div>
-            </section>
 
-            <div className="section-divider"></div>
+                <Carousel openGallery={setGallery} />
+            </div>
 
-            {/* About Section */}
-            <section id="about-me" className="about-section section-block reveal-on-scroll">
-                <div className="container">
-                    <h2 className="section-title">{t.about_title}</h2>
-                    <div className="about-grid">
-                        <div className="about-image">
-                            <img src="/assets/avatar.webp" alt="Loli Mariscal" />
+            <Projects openGallery={setGallery} />
+
+            <Section id="skills" title={t.skills_title}>
+                <div className="skill-groups">
+                    {getSkillsData(t).map(({ area, items }) => (
+                        <div key={area} className="card">
+                            <h3>{area}</h3>
+                            <ul className="skill-tiles">
+                                {items.map(({ name, icon, logo }) => (
+                                    <li key={name}>
+                                        {logo
+                                            ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={logo.path} /></svg>
+                                            : <i className={icon} aria-hidden="true"></i>}
+                                        <span>{name}</span>
+                                    </li>
+                                ))}
+                            </ul>
                         </div>
-                        <div className="about-text">
-                            <p>{t.about_p1}</p>
-                            <p>{t.about_p2}</p>
+                    ))}
+                </div>
+            </Section>
 
-                            <div className="about-contact">
-                                {socialLinks.map((link, index) => {
-                                    const isEmail = link.url.startsWith('mailto:');
-                                    const emailAddress = link.url.replace('mailto:', '');
-                                    return (
-                                        <div key={index} className="contact-item-row">
-                                            <a 
-                                                href={link.url} 
-                                                target="_blank" 
-                                                rel="noopener noreferrer" 
-                                                className="contact-item"
-                                            >
-                                                <i className={link.icon}></i>
-                                                <span>{link.url.replace('mailto:', '').replace('https://', '')}</span>
-                                            </a>
-                                            {isEmail && (
-                                                <button 
-                                                    className="copy-icon-btn"
-                                                    aria-label={t.btn_copy_email}
-                                                    onClick={() => handleCopyEmail(emailAddress)}
-                                                    title={t.btn_copy_email}
-                                                >
-                                                    <i className="fas fa-copy"></i>
-                                                </button>
-                                            )}
-                                        </div>
-                                    );
-                                })}
-                            </div>
+            <Section id="education" title={t.edu_title}>
+                <ul className="edu-grid">
+                    {getEducationData(t).map((course) => (
+                        <li key={course.title} className="card">
+                            <span className="icon-tile"><i className={course.icon} aria-hidden="true"></i></span>
+                            <h3>{course.title}</h3>
+                            <p className="card-place">{course.school}</p>
+                            <span className="date-pill">{course.year}</span>
+                        </li>
+                    ))}
+                </ul>
+            </Section>
+
+            <section id="about-me" className="about">
+                <div className="container">
+                    <div className="about-intro">
+                        <img src="/assets/avatar.webp" alt="Loli Mariscal" width="581" height="600" loading="lazy" />
+                        <div>
+                            <h2>{t.about_title}</h2>
+                            <p>{t.about_p}</p>
+                        </div>
+                    </div>
+
+                    <ul className="perks">
+                        {[
+                            { icon: 'fa-comments', title: t.perk_talk, text: t.perk_talk_p },
+                            { icon: 'fa-calendar-check', title: t.perk_available, text: t.perk_available_p },
+                            { icon: 'fa-headset', title: t.perk_support, text: t.perk_support_p },
+                        ].map(({ icon, title, text }) => (
+                            <li key={icon} className="card">
+                                <span className="icon-tile"><i className={`fas ${icon}`} aria-hidden="true"></i></span>
+                                <div>
+                                    <h3>{title}</h3>
+                                    <p>{text}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="contact">
+                        <h2>{t.contact_title}</h2>
+                        <div className="contact-links">
+                            <a className="btn btn-primary contact-main" href={`mailto:${links.email}`}>
+                                <i className="fas fa-envelope" aria-hidden="true"></i> {t.btn_email}
+                            </a>
+                            <a className="btn" href={links.linkedin} target="_blank" rel="noopener noreferrer">
+                                <i className="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+                            </a>
+                            <a className="btn" href={links.github} target="_blank" rel="noopener noreferrer">
+                                <i className="fab fa-github" aria-hidden="true"></i> GitHub
+                            </a>
+                            <button type="button" className="btn" onClick={copyEmail} title={t.btn_copy_email}>
+                                <i className={`fas ${copied ? 'fa-check' : 'fa-copy'}`} aria-hidden="true"></i>
+                                <span aria-live="polite">{copied ? t.email_copied : links.email}</span>
+                            </button>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <div className="section-divider"></div>
-
-            {/* Projects Section */}
-            <Projects />
-
-            <div className="section-divider"></div>
-
-            {/* Experience Section */}
-            <Experience />
-
-            <div className="section-divider"></div>
-
-            {/* Education Section */}
-            <Education />
-
-            <div className="section-divider"></div>
-
-            {/* Skills Section */}
-            <Skills />
-        </div>
+            {gallery && <GalleryModal slides={gallery} closeModal={closeGallery} />}
+        </>
     );
 };
 

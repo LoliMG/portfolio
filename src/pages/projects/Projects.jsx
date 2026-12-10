@@ -1,86 +1,62 @@
-import { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
-import GlassCard from '../../components/GlassCard/GlassCard';
-import ProjectButton from '../../components/ProjectButton/ProjectButton';
-import GalleryModal from '../../components/GalleryModal/GalleryModal';
-import { getProjectsData } from '../../data/projects';
+import { getClientProjects, getOwnProjects } from '../../data/projects';
 import './Projects.css';
 
-const ProjectCard = ({ proj }) => {
+const Project = ({ proj, className = '', openGallery }) => {
+    const { t } = useLanguage();
+
     return (
-        <GlassCard className="project-card" variant="zoom">
-            {proj.cover && (
-                <div className="project-image">
-                    {proj.badge && (
-                        <span className={`project-status-badge ${proj.isLive ? 'is-live' : ''}`}>
-                            {proj.badge}
-                        </span>
-                    )}
-                    <img src={proj.cover} alt={proj.title} loading="lazy" />
-                </div>
-            )}
+        <article className={`project ${className}`}>
+            <img className="project-cover" src={proj.slides[0]} alt="" loading="lazy" />
             <div className="project-info">
                 <h3>{proj.title}</h3>
-                <p>
-                    {proj.desc}
-                </p>
-                <div className="tags">
-                    {proj.tags.map((tag, j) => <span key={j}>{tag}</span>)}
-                </div>
-                {proj.note && (
-                    <p className="project-note"><i className="fas fa-lock" aria-hidden="true"></i> {proj.note}</p>
-                )}
+                <p>{proj.desc}</p>
+                <p className="project-meta">{proj.tags.join(', ')}</p>
                 <div className="project-links">
-                    {proj.links.map((link, k) => (
-                        <ProjectButton
-                            key={k}
-                            type={link.type}
-                            url={link.url}
-                            onClick={link.action}
-                            label={link.label}
-                        />
-                    ))}
+                    {proj.web && (
+                        <a className="btn btn-primary" href={proj.web} target="_blank" rel="noopener noreferrer" aria-label={`${t.web_btn}: ${proj.title}`}>
+                            {t.web_btn}
+                        </a>
+                    )}
+                    <button type="button" className="btn" onClick={() => openGallery(proj.slides)} aria-label={`${t.gallery_btn}: ${proj.title}`}>
+                        {t.gallery_btn}
+                    </button>
+                    {proj.repo && (
+                        <a className="btn" href={proj.repo} target="_blank" rel="noopener noreferrer" aria-label={`${t.code_btn}: ${proj.title}`}>
+                            {t.code_btn}
+                        </a>
+                    )}
                 </div>
             </div>
-        </GlassCard>
+        </article>
     );
 };
 
-const Projects = () => {
+const Projects = ({ openGallery }) => {
     const { t } = useLanguage();
-    const [isModalOpen, setIsModalOpen] = useState(false);
-    const [modalSlides, setModalSlides] = useState([]);
-
-    const openModal = (projectSlides) => {
-        setModalSlides(projectSlides);
-        setIsModalOpen(true);
-    };
-
-    const closeModal = () => {
-        setIsModalOpen(false);
-        setModalSlides([]);
-    };
-
-    const projects = getProjectsData(t, openModal);
+    const [featured, ...clients] = getClientProjects(t);
 
     return (
-        <section id="projects" className="section-block reveal-on-scroll">
-            <div className="container">
-                <h2 className="section-title">{t.projects_title}</h2>
-                <div className="projects-grid">
-                    {projects.map((proj, i) => (
-                        <ProjectCard key={i} proj={proj} />
-                    ))}
+        <>
+            <section id="projects" className="section">
+                <div className="container">
+                    <h2>{t.client_title}</h2>
+                    <Project proj={featured} className="is-featured" openGallery={openGallery} />
+                    <div className="project-grid">
+                        {clients.map((proj) => <Project key={proj.title} proj={proj} openGallery={openGallery} />)}
+                    </div>
                 </div>
-            </div>
+            </section>
 
-            <GalleryModal
-                key={modalSlides[0] ?? 'closed'}
-                isOpen={isModalOpen}
-                closeModal={closeModal}
-                slides={modalSlides}
-            />
-        </section>
+            <section className="section">
+                <div className="container">
+                    <h2>{t.own_title}</h2>
+                    <div className="project-grid">
+                        {getOwnProjects(t).map((proj) => <Project key={proj.title} proj={proj} openGallery={openGallery} />)}
+                    </div>
+                </div>
+            </section>
+        </>
     );
 };
 

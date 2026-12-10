@@ -1,68 +1,47 @@
 /**
- * Archivo de datos para las habilidades técnicas.
- * Importado en: src/pages/skills/Skills.jsx
+ * Habilidades agrupadas por área, cada una con su icono de Font Awesome (`icon`)
+ * o, si Font Awesome no tiene ese logo, el de simple-icons (`logo`).
+ * Importado en: src/pages/home/Home.jsx
  */
+
+import { siExpress, siMysql, siPostgresql, siSupabase } from 'simple-icons';
 
 export const getSkillsData = (t) => [
     {
-        id: 'frontend',
-        title: t.skill_cat_frontend,
-        icon: 'fa-code',
-        badge: t.skill_badge_frontend,
-        skills: [
-            { name: 'React', icon: 'fa-react', fab: true, color: '#61DAFB' },
-            { name: 'JavaScript (ES6+)', icon: 'fa-js-square', fab: true, color: '#F7DF1E' },
-            { name: 'HTML5', icon: 'fa-html5', fab: true, color: '#E34F26' },
-            { name: 'CSS3', icon: 'fa-css3-alt', fab: true, color: '#1572B6' },
-            { name: 'Bootstrap', icon: 'fa-bold', fab: false, color: '#7952B3' },
-        ]
+        area: t.skill_cat_frontend,
+        items: [
+            { name: 'React', icon: 'fab fa-react' },
+            { name: 'JavaScript', icon: 'fab fa-js' },
+            { name: 'HTML5', icon: 'fab fa-html5' },
+            { name: 'CSS3', icon: 'fab fa-css3-alt' },
+            { name: 'Bootstrap', icon: 'fab fa-bootstrap' },
+        ],
     },
     {
-        id: 'backend',
-        title: t.skill_cat_backend,
-        icon: 'fa-server',
-        badge: t.skill_badge_backend,
-        skills: [
-            { name: 'Node.js', icon: 'fa-node-js', fab: true, color: '#339933' },
-            { name: 'Express', icon: 'fa-bolt', fab: false, color: '#f59e0b' },
-            { name: 'PostgreSQL', icon: 'fa-database', fab: false, color: '#336791' },
-            { name: 'MySQL', icon: 'fa-database', fab: false, color: '#00758F' },
-            { name: 'Supabase', icon: 'fa-cloud-upload-alt', fab: false, color: '#3ECF8E' },
-        ]
+        area: t.skill_cat_backend,
+        items: [
+            { name: 'Node.js', icon: 'fab fa-node-js' },
+            { name: 'Express', logo: siExpress },
+            { name: 'PostgreSQL', logo: siPostgresql },
+            { name: 'MySQL', logo: siMysql },
+            { name: 'Supabase', logo: siSupabase },
+        ],
     },
     {
-        id: 'tools',
-        title: t.skill_cat_tools,
-        icon: 'fa-tools',
-        badge: t.skill_badge_tools,
-        skills: [
-            { name: 'Git / GitHub', icon: 'fa-git-alt', fab: true, color: '#F05032' },
-            { name: 'Figma', icon: 'fa-figma', fab: true, color: '#F24E1E' },
-            { name: 'Scrum / Ágil', icon: 'fa-tasks', fab: false, color: 'var(--accent-color)' },
-            { name: t.skill_ai_dev, icon: 'fa-brain', fab: false, color: 'var(--accent-color)' },
-        ]
+        area: t.skill_cat_tools,
+        items: [
+            { name: 'Git', icon: 'fab fa-git-alt' },
+            { name: 'GitHub', icon: 'fab fa-github' },
+            { name: 'Figma', icon: 'fab fa-figma' },
+            { name: t.skill_agile, icon: 'fas fa-people-group' },
+            { name: t.skill_ai_dev, icon: 'fas fa-wand-magic-sparkles' },
+        ],
     },
     {
-        id: 'languages',
-        title: t.skill_cat_lang,
-        icon: 'fa-globe',
-        skills: [
-            { 
-                name: t.lang_es, 
-                level: t.level_native, 
-                icon: 'fa-globe-europe', 
-                fab: false, 
-                color: 'var(--accent-color)',
-                isLang: true 
-            },
-            { 
-                name: t.lang_en, 
-                level: t.level_fluent, 
-                icon: 'fa-globe-americas', 
-                fab: false, 
-                color: 'var(--accent-2)',
-                isLang: true 
-            },
-        ]
-    }
+        area: t.skill_cat_lang,
+        items: [
+            { name: t.lang_es, icon: 'fas fa-comments' },
+            { name: t.lang_en, icon: 'fas fa-earth-europe' },
+        ],
+    },
 ];

@@ -1,131 +1,69 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { useTheme } from '../../context/ThemeContext';
 import { getNavigationData } from '../../data/navigation';
 import './Navbar.css';
 
 const Navbar = () => {
-    const [isScrolled, setIsScrolled] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [activeSection, setActiveSection] = useState('hero');
+    const [activeSection, setActiveSection] = useState(null);
     const { t, toggleLang } = useLanguage();
     const { theme, toggleTheme } = useTheme();
     const navLinks = getNavigationData(t);
 
+    // Scroll spy: the last section whose top has passed under the header
     useEffect(() => {
-        let ticking = false;
-
-        const updateScrollSpy = () => {
-            setIsScrolled(window.scrollY > 40);
-
-            // Si llegamos casi al final de la página, activa la última sección ('skills')
-            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 60) {
-                setActiveSection('skills');
-                return;
-            }
-
-            const headerOffset = 180;
-            const sectionIds = ['hero', 'about-me', 'projects', 'experience', 'education', 'skills'];
-            let current = 'hero';
-
-            for (const id of sectionIds) {
-                const el = document.getElementById(id);
-                if (el) {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top <= headerOffset) {
-                        current = id;
-                    }
-                }
-            }
-
-            setActiveSection(current);
-        };
-
+        const ids = getNavigationData({}).map((link) => link.id);
         const onScroll = () => {
-            if (!ticking) {
-                window.requestAnimationFrame(() => {
-                    updateScrollSpy();
-                    ticking = false;
-                });
-                ticking = true;
-            }
+            const current = ids.findLast((id) => document.getElementById(id)?.getBoundingClientRect().top <= 180);
+            setActiveSection(current ?? null);
         };
-
         window.addEventListener('scroll', onScroll, { passive: true });
-        updateScrollSpy();
+        return () => window.removeEventListener('scroll', onScroll);
+    }, []);
 
-        if (isMenuOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = 'unset';
-        }
-
-        return () => {
-            window.removeEventListener('scroll', onScroll);
-            document.body.style.overflow = 'unset';
-        };
-    }, [isMenuOpen]);
-
-    const scrollToSection = (id) => {
-        setIsMenuOpen(false);
-        if (id === 'hero') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
-        }
-        // .section-block has scroll-margin-top for the fixed navbar
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-    };
+    const closeMenu = () => setIsMenuOpen(false);
 
     return (
-        <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
-            <div className="nav-container">
-                <a
-                    href="#hero"
-                    className="logo"
-                    onClick={(e) => { e.preventDefault(); scrollToSection('hero'); }}
-                >
-                    Loli<span>Mariscal</span>
-                </a>
+        <header className="navbar">
+            <nav className="container nav-container">
+                <Link to="/" className="logo" onClick={closeMenu}>Loli Mariscal</Link>
 
-                <ul className={`nav-links ${isMenuOpen ? 'nav-active' : ''}`}>
-                    {navLinks.map((link, index) => (
-                        <li key={index}>
-                            <a
-                                href={`#${link.id}`}
+                <ul id="nav-links" className={`nav-links ${isMenuOpen ? 'is-open' : ''}`}>
+                    {navLinks.map((link) => (
+                        <li key={link.id}>
+                            <Link
+                                to={`/${link.id}`}
                                 className={activeSection === link.id ? 'active' : ''}
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    scrollToSection(link.id);
-                                }}
+                                onClick={closeMenu}
                             >
                                 {link.name}
-                            </a>
+                            </Link>
                         </li>
                     ))}
-                    <li className="nav-actions">
-                        <button className="theme-toggle" onClick={toggleTheme} title={t.aria_theme} aria-label={t.aria_theme}>
-                            <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`}></i>
-                        </button>
-                        <button className="lang-toggle" onClick={toggleLang}>
-                            <i className="fas fa-globe"></i>
-                            <span>{t.lang_label}</span>
-                        </button>
-                    </li>
                 </ul>
 
-                <button
-                    type="button"
-                    className={`burger ${isMenuOpen ? 'toggle' : ''}`}
-                    onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    aria-label={t.aria_menu}
-                    aria-expanded={isMenuOpen}
-                >
-                    <div className="line1"></div>
-                    <div className="line2"></div>
-                    <div className="line3"></div>
-                </button>
-            </div>
-        </nav>
+                <div className="nav-actions">
+                    <button type="button" className="nav-btn" onClick={toggleTheme} title={t.aria_theme} aria-label={t.aria_theme}>
+                        <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true"></i>
+                    </button>
+                    <button type="button" className="nav-btn" onClick={toggleLang} title={t.aria_lang} aria-label={t.aria_lang}>
+                        {t.lang_label}
+                    </button>
+                    <button
+                        type="button"
+                        className="nav-btn burger"
+                        onClick={() => setIsMenuOpen(!isMenuOpen)}
+                        aria-label={t.aria_menu}
+                        aria-expanded={isMenuOpen}
+                        aria-controls="nav-links"
+                    >
+                        <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'}`} aria-hidden="true"></i>
+                    </button>
+                </div>
+            </nav>
+        </header>
     );
 };
 

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import './GalleryModal.css';
 
-const GalleryModal = ({ isOpen, closeModal, slides }) => {
+const GalleryModal = ({ closeModal, slides }) => {
     const { t } = useLanguage();
     const [currentSlide, setCurrentSlide] = useState(0);
 
@@ -12,17 +12,16 @@ const GalleryModal = ({ isOpen, closeModal, slides }) => {
         setCurrentSlide((current) => (current + n + slideCount) % slideCount);
     }, [slideCount]);
 
-    // Lock scroll while open. The parent remounts this via `key` to reset the slide.
+    // Lock scroll while open. The parent mounts this only while a gallery is open.
     useEffect(() => {
-        document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+        document.body.style.overflow = 'hidden';
         return () => {
             document.body.style.overflow = 'unset';
         };
-    }, [isOpen]);
+    }, []);
 
     // Keyboard: Esc closes, arrows change image
     useEffect(() => {
-        if (!isOpen) return;
         const onKey = (e) => {
             if (e.key === 'Escape') closeModal();
             if (e.key === 'ArrowRight') moveSlide(1);
@@ -30,11 +29,8 @@ const GalleryModal = ({ isOpen, closeModal, slides }) => {
         };
         window.addEventListener('keydown', onKey);
         return () => window.removeEventListener('keydown', onKey);
-    }, [isOpen, moveSlide, closeModal]);
+    }, [moveSlide, closeModal]);
 
-    if (!isOpen) return null;
-
-    // Portal to <body>: a transformed ancestor (e.g. scroll-reveal sections) would otherwise trap position:fixed
     return createPortal(
         <div className="gallery-overlay" onClick={closeModal} role="dialog" aria-modal="true">
             {/* Navigation Arrows */}

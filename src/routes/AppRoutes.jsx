@@ -8,12 +8,8 @@ const AppRoutes = () => {
         <HashRouter>
             <Routes>
                 <Route path="/" element={<Layout />}>
-                    <Route index element={<Home />} />
-                    <Route path="projects" element={<Home autoScrollTo="projects" />} />
-                    <Route path="experience" element={<Home autoScrollTo="experience" />} />
-                    <Route path="education" element={<Home autoScrollTo="education" />} />
-                    <Route path="skills" element={<Home autoScrollTo="skills" />} />
-                    {/* Catch-all route for 404 Error Page */}
+                    {/* /projects, /skills... open the home page scrolled to that section */}
+                    <Route path=":section?" element={<Home />} />
                     <Route path="*" element={<NotFoundError />} />
                 </Route>
             </Routes>

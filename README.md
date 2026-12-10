@@ -10,9 +10,8 @@ Portfolio personal de **Loli Mariscal**, desarrolladora Fullstack (React, Node.j
 ## Qué incluye
 
 - Proyectos con galería de capturas, enlaces a código y demo cuando son públicos.
-- Experiencia, formación y habilidades.
+- Habilidades y formación.
 - Bilingüe (ES/EN) y modo claro/oscuro.
-- CV descargable en los dos idiomas.
 
 ## Stack
 
@@ -34,10 +33,10 @@ Otros scripts: `npm run build`, `npm run preview` y `npm run lint`.
 
 ```
 src/
-├── components/   # Navbar, Footer, GlassCard, GalleryModal…
+├── components/   # Navbar, Footer, Section, GalleryModal…
 ├── context/      # Idioma (ES/EN) y tema (claro/oscuro)
-├── data/         # Contenido: proyectos, experiencia, formación, skills, textos
-├── pages/        # Secciones de la home y página 404
+├── data/         # Contenido: proyectos, formación, skills, textos
+├── pages/        # Home, proyectos y página 404
 └── routes/       # Rutas
 ```
 

@@ -6,7 +6,7 @@
     width: 100vw;
     height: 100vh;
     height: 100dvh;
-    background-color: rgba(10, 9, 13, 0.98);
+    background-color: rgba(10, 11, 13, 0.97);
     z-index: 10000;
     display: flex;
     align-items: center;
@@ -61,9 +61,8 @@
                     transition: 0.3s;
 
                     &.active {
-                        background: var(--accent-color);
+                        background: #ffffff;
                         transform: scale(1.4);
-                        box-shadow: 0 0 10px var(--accent-glow);
                     }
                 }
             }
@@ -87,7 +86,6 @@
 
         &:hover {
             opacity: 1;
-            color: var(--accent-color);
             transform: translateY(-50%) scale(1.1);
         }
 
@@ -105,12 +103,12 @@
         position: absolute;
         top: -15px;
         right: -15px;
-        background: var(--accent-color);
+        background: var(--blue);
         width: 40px;
         height: 40px;
         border-radius: 50%;
-        border: 2px solid var(--bg-color);
-        color: var(--bg-color);
+        border: 2px solid #ffffff;
+        color: #ffffff;
         font-size: 1.1rem;
         cursor: pointer;
         padding: 0;
@@ -124,19 +122,8 @@
 
         &:hover {
             transform: rotate(90deg) scale(1.1);
-            background: #fff;
-            color: var(--bg-color);
-        }
-    }
-
-    /* Ajuste para móvil en el botón de cerrar */
-    @media (max-width: 768px) {
-        .gallery-close {
-            top: -10px;
-            right: 0px;
-            width: 35px;
-            height: 35px;
-            font-size: 1rem;
+            background: #ffffff;
+            color: var(--blue);
         }
     }
 
@@ -163,9 +150,7 @@
         }
 
         .gallery-close {
-            top: 20px;
-            right: 20px;
-            font-size: 1.8rem;
+            right: 0;
         }
 
         .gallery-content {
