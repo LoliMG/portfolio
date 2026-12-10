@@ -91,7 +91,7 @@ const Home = () => {
                 </ul>
             </Section>
 
-            <section id="about-me" className="about">
+            <section id="about-me" className="section about">
                 <div className="container">
                     <div className="about-intro">
                         <img src="/assets/avatar.webp" alt="Loli Mariscal" width="581" height="600" loading="lazy" />

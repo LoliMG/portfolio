@@ -96,6 +96,17 @@
     }
 }
 
+/* Title and featured project fill the first screen (4.5rem is the title and its gap) */
+@media (min-width: 801px) {
+    .project.is-featured {
+        min-height: calc(100svh - var(--header) - 2 * var(--section-pad) - 4.5rem);
+    }
+
+    .is-featured + .project-grid {
+        margin-top: var(--section-pad);
+    }
+}
+
 @media (max-width: 800px) {
     .project-grid,
     .project.is-featured {

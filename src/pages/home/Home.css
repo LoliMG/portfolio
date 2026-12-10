@@ -1,5 +1,9 @@
 /* Soft blue light behind the carousel */
 .intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - var(--header));
     background: radial-gradient(60% 65% at 50% 68%, var(--glow), transparent);
 }
 
@@ -8,7 +12,7 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: end;
     gap: 1.5rem 3.5rem;
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    padding-block: clamp(1.5rem, min(4vw, 4svh), 3.5rem);
 
     h1 {
         font-size: clamp(2.75rem, 6vw, 4.75rem);
@@ -29,9 +33,9 @@
     margin-top: 1.5rem;
 }
 
-.about {
-    padding-block: clamp(3.5rem, 7vw, 6rem);
-    scroll-margin-top: 40px;
+.section.about {
+    min-height: calc(100svh - var(--header) - var(--footer)); /* last one: shares the screen with the footer */
+    padding-block: min(var(--section-pad), 4svh);
     background: radial-gradient(60% 100% at 20% 100%, var(--glow), transparent), var(--panel);
 
     .card {
@@ -72,7 +76,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
-    margin-top: 2.5rem;
+    margin-top: min(2.5rem, 4svh);
     list-style: none;
 
     p {
@@ -207,8 +211,8 @@
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center;
     gap: 1.5rem 3rem;
-    margin-top: 2.5rem;
-    padding-top: 2.5rem;
+    margin-top: min(2.5rem, 4svh);
+    padding-top: min(2.5rem, 4svh);
     border-top: 1px solid var(--line);
 }
 

@@ -10,7 +10,7 @@
     display: flex;
     align-items: center;
     gap: 1.75rem;
-    min-height: 68px;
+    height: calc(var(--header) - 1px); /* minus the border */
 }
 
 .logo {

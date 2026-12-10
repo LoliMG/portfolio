@@ -1,6 +1,9 @@
 /* Palette: black and white carry the page. Blue marks the main button and links,
    and tints the panels (featured project, contact) and alternate sections. */
 :root {
+    --header: 69px;
+    --footer: 75px;
+    --section-pad: clamp(2.5rem, min(7vw, 8svh), 6rem);
     color-scheme: dark;
     --bg: #0a0b0d;
     --bg-alt: #121725;
@@ -32,6 +35,7 @@
 }
 
 html {
+    scroll-padding-top: var(--header);
     scrollbar-color: var(--muted) var(--bg);
 }
 

@@ -1,9 +1,10 @@
 .carousel {
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    padding-bottom: min(5vw, 4svh);
 }
 
 .carousel-track {
-    --slide: min(80vw, max(880px, 54vw));
+    /* Also limited by height, so the hero and the arrows fit on one screen (22.5rem is everything but the image) */
+    --slide: min(80vw, max(880px, 54vw), max(20rem, (100svh - var(--header) - 22.5rem) * 2.05));
     display: flex;
     gap: clamp(0.75rem, 2vw, 1.75rem);
     padding: 4px calc(50% - var(--slide) / 2);
