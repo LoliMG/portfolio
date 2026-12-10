@@ -14,6 +14,7 @@ const Project = ({ proj, className = '', openGallery }) => {
                 <h3>{proj.title}</h3>
                 <p>{proj.desc}</p>
                 <p className="project-meta">{proj.tags.join(', ')}</p>
+                {proj.note && <p className="project-meta"><i className="fas fa-lock" aria-hidden="true"></i> {proj.note}</p>}
                 <div className="project-links">
                     {proj.web && (
                         <a className="btn btn-primary" href={proj.web} target="_blank" rel="noopener noreferrer" aria-label={`${t.web_btn}: ${proj.title}`}>
@@ -34,30 +35,25 @@ const Project = ({ proj, className = '', openGallery }) => {
     );
 };
 
+const ProjectSection = ({ id, title, projects: [featured, ...rest], openGallery }) => (
+    <section id={id} className="section">
+        <div className="container">
+            <h2>{title}</h2>
+            <Project proj={featured} className="is-featured" openGallery={openGallery} />
+            <div className="project-grid">
+                {rest.map((proj) => <Project key={proj.title} proj={proj} openGallery={openGallery} />)}
+            </div>
+        </div>
+    </section>
+);
+
 const Projects = ({ openGallery }) => {
     const { t } = useLanguage();
-    const [featured, ...clients] = getClientProjects(t);
 
     return (
         <>
-            <section id="projects" className="section">
-                <div className="container">
-                    <h2>{t.client_title}</h2>
-                    <Project proj={featured} className="is-featured" openGallery={openGallery} />
-                    <div className="project-grid">
-                        {clients.map((proj) => <Project key={proj.title} proj={proj} openGallery={openGallery} />)}
-                    </div>
-                </div>
-            </section>
-
-            <section className="section">
-                <div className="container">
-                    <h2>{t.own_title}</h2>
-                    <div className="project-grid">
-                        {getOwnProjects(t).map((proj) => <Project key={proj.title} proj={proj} openGallery={openGallery} />)}
-                    </div>
-                </div>
-            </section>
+            <ProjectSection id="projects" title={t.client_title} projects={getClientProjects(t)} openGallery={openGallery} />
+            <ProjectSection title={t.own_title} projects={getOwnProjects(t)} openGallery={openGallery} />
         </>
     );
 };

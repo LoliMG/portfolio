@@ -25,6 +25,15 @@ export const translations = {
         service_app_p: "Herramientas para organizar tu trabajo: calendarios, turnos, paneles de gestión o zonas privadas para usuarios.",
         service_update: "Mejora de tu web actual",
         service_update_p: "Si ya tienes una web, la pongo al día: diseño renovado, nuevas funciones y mejor adaptación al móvil.",
+        steps_title: "Cómo trabajo",
+        step_1: "Me cuentas tu idea",
+        step_1_p: "Hablamos de lo que necesitas y resuelvo tus dudas.",
+        step_2: "Recibes el presupuesto",
+        step_2_p: "Con el precio, el plazo y todo lo que incluye.",
+        step_3: "La ves crecer",
+        step_3_p: "Te enseño avances y la ajustamos hasta publicarla.",
+        about_place: "Málaga · Remoto · Abierta a ofertas",
+        proj_private: "Plataforma privada, sin acceso público",
         contact_p: "Presupuesto sin compromiso. Respondo en menos de 24 horas.",
         whatsapp_text: "Hola, Loli. He visto tu web y me gustaría hablarte de un proyecto.",
         about_title: "Sobre mí",
@@ -65,6 +74,7 @@ export const translations = {
         proj_data_5: "Plataforma para organizar eventos laborales y turnos de personal, sincronizada en ambos sentidos con Google Calendar. Desarrollo fullstack completo, con entrega en 3 semanas.",
         proj_data_6: "Juego de dados por turnos para dos jugadores, inspirado en Knucklebones. Lógica y tablero en JavaScript puro, sin frameworks. Se puede jugar online.",
         proj_data_7: "Biblioteca personal en 3D que se recorre desde el navegador, con lector EPUB/PDF y diario de lecturas. Cada usuario tiene su propia biblioteca privada, protegida con Supabase.",
+        proj_data_9: "Plataforma para escritores que reúne la trama en un lienzo visual, el editor, las fichas de personajes, el mundo y la cronología de cada historia. En fase beta.",
         proj_data_8: "Web para un equipo de airsoft de Málaga, con zona de miembros y panel por roles. Incluye un editor visual a medida inspirado en WordPress: el cliente edita textos, coloca imágenes arrastrándolas sobre una vista previa en vivo y publica sin tocar código."
     },
     en: {
@@ -88,6 +98,15 @@ export const translations = {
         service_app_p: "Tools to organize your work: calendars, shifts, management dashboards or private user areas.",
         service_update: "Improve your current site",
         service_update_p: "If you already have a website, I bring it up to date: refreshed design, new features and better mobile support.",
+        steps_title: "How I work",
+        step_1: "You tell me your idea",
+        step_1_p: "We talk about what you need and I answer your questions.",
+        step_2: "You get a quote",
+        step_2_p: "With the price, the timeline and everything it includes.",
+        step_3: "You watch it grow",
+        step_3_p: "I show you progress and we refine it until launch.",
+        about_place: "Málaga, Spain · Remote · Open to offers",
+        proj_private: "Private platform, no public access",
         contact_p: "Free, no-obligation quote. I reply within 24 hours.",
         whatsapp_text: "Hi Loli, I've seen your website and I'd like to talk about a project.",
         about_title: "About me",
@@ -128,6 +147,7 @@ export const translations = {
         proj_data_5: "Platform for organizing work events and staff shifts, synced both ways with Google Calendar. Complete fullstack development, delivered in 3 weeks.",
         proj_data_6: "Turn-based dice game for two players, inspired by Knucklebones. Logic and board in plain JavaScript, no frameworks. Playable online.",
         proj_data_7: "A personal 3D library you walk through in the browser, with an EPUB/PDF reader and a reading diary. Each user gets their own private library, secured with Supabase.",
+        proj_data_9: "Platform for writers that brings together each story's plot on a visual canvas, the editor, character profiles, worldbuilding and timeline. Currently in beta.",
         proj_data_8: "Website for an airsoft team in Málaga, with a members area and role-based admin panel. Includes a custom visual editor inspired by WordPress: the client edits text, places images by dragging them onto a live preview and publishes without touching code."
     }
 };

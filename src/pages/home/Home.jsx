@@ -72,6 +72,20 @@ const Home = () => {
                         </li>
                     ))}
                 </ul>
+
+                <h3 className="steps-title">{t.steps_title}</h3>
+                <ol className="perks steps">
+                    {[
+                        { title: t.step_1, text: t.step_1_p },
+                        { title: t.step_2, text: t.step_2_p },
+                        { title: t.step_3, text: t.step_3_p },
+                    ].map(({ title, text }) => (
+                        <li key={title}>
+                            <h4>{title}</h4>
+                            <p>{text}</p>
+                        </li>
+                    ))}
+                </ol>
             </Section>
 
             <Projects openGallery={setGallery} />
@@ -115,6 +129,7 @@ const Home = () => {
                         <div>
                             <h2>{t.about_title}</h2>
                             <p>{t.about_p}</p>
+                            <p className="card-place"><i className="fas fa-location-dot" aria-hidden="true"></i> {t.about_place}</p>
                         </div>
                     </div>
 

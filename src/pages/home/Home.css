@@ -122,6 +122,40 @@
     }
 }
 
+.steps-title {
+    margin-top: min(2.5rem, 4svh);
+    font-size: 1.5rem;
+}
+
+.steps {
+    margin-top: 1.25rem;
+    counter-reset: step;
+
+    li {
+        position: relative;
+        padding-left: 3.5rem;
+        counter-increment: step;
+    }
+
+    li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        display: grid;
+        place-items: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 50%;
+        background: var(--blue);
+        color: #ffffff;
+        font-weight: 600;
+    }
+
+    h4 {
+        font-size: 1.15rem;
+    }
+}
+
 /* Shared by services, skills, education and the perks */
 .card {
     padding: clamp(1.25rem, 2.2vw, 1.75rem);

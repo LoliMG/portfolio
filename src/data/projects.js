@@ -2,12 +2,12 @@
  * Archivo de datos para los proyectos.
  * Importado en: src/pages/projects/Projects.jsx
  *
- * En `slides`, la primera imagen es la de la tarjeta y la segunda la del carrusel de la portada. `web` y `repo` son opcionales.
+ * En `slides`, la primera imagen es la de la tarjeta y la segunda la del carrusel de la portada. `web`, `repo` y `note` son opcionales.
  */
 
 const gallery = (folder, files) => files.map(f => `/assets/${folder}/${f}.webp`);
 
-// El primero se muestra destacado
+// En las dos listas, el primero se muestra destacado
 export const getClientProjects = (t) => [
     {
         title: 'Bravo Ghost',
@@ -21,12 +21,14 @@ export const getClientProjects = (t) => [
         desc: t.proj_data_5,
         tags: ['React', 'Node.js', 'PostgreSQL', 'Supabase', 'Google Calendar API'],
         slides: gallery('EventOS', ['eventos-1', 'eventos-5', 'eventos-2', 'eventos-3', 'eventos-4']),
+        note: t.proj_private,
     },
     {
         title: 'CircularScore',
         desc: t.proj_data_2,
         tags: ['React', 'Node.js', 'Express', 'MySQL'],
         slides: gallery('CircularScore', ['cs4', 'cs2', 'cs3', 'cs1']),
+        note: t.proj_private,
     },
 ];
 
@@ -38,6 +40,12 @@ export const getOwnProjects = (t) => [
         slides: gallery('GameroomLibrary', ['room-1', 'room-3', 'room-2', 'console']),
         web: 'https://gameroom-library.vercel.app',
         repo: 'https://github.com/LoliMG/Gameroom-Library',
+    },
+    {
+        title: 'SkyTure',
+        desc: t.proj_data_9,
+        tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT'],
+        slides: gallery('SkyTure', ['canvas', 'arbol', 'escaleta', 'personajes', 'mundo', 'cronologia', 'inspiracion', 'login']),
     },
     {
         title: 'GoodHabits',
@@ -63,9 +71,9 @@ export const getOwnProjects = (t) => [
     },
 ];
 
-// El del medio es el que se ve al abrir la página (ver START en Carousel.jsx)
+// Bravo Ghost es el que se ve al abrir la página (ver START en Carousel.jsx)
 export const getCarouselProjects = (t) => {
     const [bravoGhost, , circularScore] = getClientProjects(t);
-    const [gameroom, goodHabits, bookFly, matatena] = getOwnProjects(t);
-    return [circularScore, gameroom, bravoGhost, bookFly, goodHabits, matatena];
+    const [gameroom, skyTure, goodHabits, bookFly, matatena] = getOwnProjects(t);
+    return [circularScore, gameroom, bravoGhost, skyTure, bookFly, goodHabits, matatena];
 };
