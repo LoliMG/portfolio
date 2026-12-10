@@ -15,7 +15,7 @@
     padding-block: clamp(1.5rem, min(4vw, 4svh), 3.5rem);
 
     h1 {
-        font-size: clamp(2.75rem, 6vw, 4.75rem);
+        font-size: clamp(2.6rem, 5.4vw, 4.4rem);
         line-height: 1.05;
         letter-spacing: -0.03em;
     }
@@ -24,7 +24,7 @@
 .hero-role {
     position: relative;
     width: fit-content;
-    margin-bottom: 1.1rem;
+    margin-bottom: 2rem;
     padding: 0.5rem 1rem;
     font-size: 0.85rem;
     font-weight: 600;
