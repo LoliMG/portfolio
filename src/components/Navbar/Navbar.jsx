@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
-import { useTheme } from '../../context/ThemeContext';
 import { getNavigationData } from '../../data/navigation';
 import './Navbar.css';
 
@@ -9,7 +8,6 @@ const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [activeSection, setActiveSection] = useState(null);
     const { t, toggleLang } = useLanguage();
-    const { theme, toggleTheme } = useTheme();
     const navLinks = getNavigationData(t);
 
     // Scroll spy: the last section whose top has passed under the header
@@ -45,9 +43,6 @@ const Navbar = () => {
                 </ul>
 
                 <div className="nav-actions">
-                    <button type="button" className="nav-btn" onClick={toggleTheme} title={t.aria_theme} aria-label={t.aria_theme}>
-                        <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} aria-hidden="true"></i>
-                    </button>
                     <button type="button" className="nav-btn" onClick={toggleLang} title={t.aria_lang} aria-label={t.aria_lang}>
                         {t.lang_label}
                     </button>

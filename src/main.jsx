@@ -2,7 +2,6 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import AppRoutes from './routes/AppRoutes'
 import { LanguageProvider } from './context/LanguageContext'
-import { ThemeProvider } from './context/ThemeContext'
 import './index.css'
 
 const rootElement = document.getElementById('root');
@@ -13,10 +12,8 @@ if (!rootElement) {
 
 ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
-    <ThemeProvider>
-      <LanguageProvider>
-        <AppRoutes />
-      </LanguageProvider>
-    </ThemeProvider>
+    <LanguageProvider>
+      <AppRoutes />
+    </LanguageProvider>
   </React.StrictMode>,
 )

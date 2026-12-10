@@ -8,7 +8,6 @@
     animation: sparkleAnim 1.6s ease-out forwards;
 }
 
-/* The blue halo keeps white sparkles visible on the light theme */
 .sparkle.is-white {
     background: #ffffff;
     box-shadow: 0 0 8px 1px #4f78ff;
