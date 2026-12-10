@@ -21,6 +21,27 @@
     }
 }
 
+.hero-role {
+    position: relative;
+    width: fit-content;
+    margin-bottom: 1.1rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    text-transform: uppercase;
+
+    /* A border that the mask hides except at the four corners */
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 2px solid var(--accent);
+        mask: conic-gradient(at 12px 12px, transparent 75%, #000 0) 0 0 / calc(100% - 12px) calc(100% - 12px);
+    }
+}
+
 .hero-intro {
     font-size: clamp(1.1rem, 1.6vw, 1.3rem);
     color: var(--muted);

@@ -42,7 +42,10 @@ const Home = () => {
         <>
             <div className="intro">
                 <div className="hero container">
-                    <h1>{t.hero_title}</h1>
+                    <div>
+                        <p className="hero-role" lang="en">Fullstack Web Developer</p>
+                        <h1>{t.hero_title}</h1>
+                    </div>
                     <div>
                         <p className="hero-intro">{t.hero_p}</p>
                         <div className="hero-actions">
