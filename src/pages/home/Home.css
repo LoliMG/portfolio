@@ -267,7 +267,7 @@
     }
 
     .contact-main {
-        flex-basis: max(13rem, 40%); /* two per row, or one on mobile */
+        flex-basis: max(13rem, 45%); /* two per row, or one on mobile */
         padding: 1rem 1.5rem;
         font-size: 1.2rem;
     }
