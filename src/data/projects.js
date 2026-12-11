@@ -2,7 +2,7 @@
  * Archivo de datos para los proyectos.
  * Importado en: src/pages/projects/Projects.jsx
  *
- * En `slides`, la primera imagen es la de la tarjeta y la segunda la del carrusel de la portada. `web`, `repo` y `note` son opcionales.
+ * En `slides`, la primera imagen es la de la tarjeta y la segunda la del carrusel de la portada. `web`, `webLabel` (texto del botón de `web`, por defecto "Ver web"), `repo` y `note` son opcionales.
  */
 
 const gallery = (folder, files) => files.map(f => `/assets/${folder}/${f}.webp`);
@@ -39,6 +39,7 @@ export const getOwnProjects = (t) => [
         tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT'],
         slides: gallery('SkyTure', ['canvas', 'arbol', 'escaleta', 'personajes', 'mundo', 'cronologia', 'inspiracion', 'login']),
         web: 'https://skyture-demo.vercel.app',
+        webLabel: t.demo_btn,
     },
     {
         title: 'Gameroom Library',

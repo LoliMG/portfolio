@@ -17,8 +17,8 @@ const Project = ({ proj, className = '', openGallery }) => {
                 {proj.note && <p className="project-meta"><i className="fas fa-lock" aria-hidden="true"></i> {proj.note}</p>}
                 <div className="project-links">
                     {proj.web && (
-                        <a className="btn btn-primary" href={proj.web} target="_blank" rel="noopener noreferrer" aria-label={`${t.web_btn}: ${proj.title}`}>
-                            {t.web_btn}
+                        <a className="btn btn-primary" href={proj.web} target="_blank" rel="noopener noreferrer" aria-label={`${proj.webLabel ?? t.web_btn}: ${proj.title}`}>
+                            {proj.webLabel ?? t.web_btn}
                         </a>
                     )}
                     <button type="button" className="btn" onClick={() => openGallery(proj.slides)} aria-label={`${t.gallery_btn}: ${proj.title}`}>
