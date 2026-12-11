@@ -38,6 +38,7 @@ export const getOwnProjects = (t) => [
         desc: t.proj_data_9,
         tags: ['React', 'Node.js', 'Express', 'PostgreSQL', 'JWT'],
         slides: gallery('SkyTure', ['canvas', 'arbol', 'escaleta', 'personajes', 'mundo', 'cronologia', 'inspiracion', 'login']),
+        web: 'https://skyture-demo.vercel.app',
     },
     {
         title: 'Gameroom Library',
