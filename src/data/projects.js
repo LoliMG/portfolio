@@ -57,11 +57,12 @@ export const getOwnProjects = (t) => [
         repo: 'https://github.com/LoliMG/GoodHabit',
     },
     {
-        title: 'BookFly',
+        title: 'Bookfly',
         desc: t.proj_data_3,
-        tags: ['React', 'Bootstrap', 'Node.js', 'Express', 'MySQL'],
-        slides: gallery('BookFly', ['bf1', 'bf3', 'bf2', 'bf4']),
-        repo: 'https://github.com/LoliMG/LibraryProject',
+        tags: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MySQL', 'JWT'],
+        slides: gallery('BookFly', ['inicio', 'ficha', 'coleccion', 'foro', 'citas', 'muro', 'estadisticas', 'mensajes']),
+        web: 'https://bookfly-demo.vercel.app',
+        webLabel: t.demo_btn,
     },
     {
         title: 'Matatena',
