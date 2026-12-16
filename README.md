@@ -2,7 +2,7 @@
 
 Portfolio personal de **Loli Mariscal**, desarrolladora Fullstack (React, Node.js, Express, PostgreSQL/MySQL).
 
-🔗 **Web:** https://loli-mariscal.vercel.app/  
+🔗 **Web:** https://www.loli-mariscal.com/  
 💼 **LinkedIn:** https://www.linkedin.com/in/loli-mariscal-gonzalez/
 
 ![Vista previa](public/assets/preview.jpg)
